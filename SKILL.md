@@ -262,6 +262,8 @@ git config core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe"
 - **本机安装**：已以目录联接装到 `%USERPROFILE%\.agents\skills\cogsci-2027-energy-budget`；同机 agent 可直接按 skill 名加载，其他机器用网页下载 zip。
 - **自动巡检**：每天 18:44（Asia/Hong_Kong）由 DSH 定时任务检查私有仓库的新提交（**所有 origin 分支，不只 main**），把“新变化 + 当前进度”写回 `references/progress.md` 与 `references/changelog.md`，重建 zip，并检查网页服务。
 - **手工更新**：`python scripts/check_repo.py --repo ..\cogsci-repo --state state.json` 查看新提交；改文档后 `python scripts/build_skill.py`；网页服务由 `scripts/start_server.ps1` 保活。
+- **发布到 GitHub Pages**：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish_site.ps1` —— 重建 zip 与静态站点 `site/`，有变化才提交并推送到公开仓库 `Tritonleo/cogsci-2027-energy-budget-skill`。站点由 `scripts/build_site.py` 从同一批 Markdown 生成，**不要手改 `site/` 下的 HTML**。
+- **公开边界**：GitHub 仓库只放 skill 文档、进度摘要与 `skill.zip`；不含原始响应、提示全文、权重、凭据。原始数据仍只在私有研究仓库。
 - **只改进度不改事实**：巡检只做“摘要 + 进度”，不修改仓库、不重新解释数据、不做方向性判断；发现仓库与 skill 冲突时，以仓库的 `docs/STATUS.md` / 原始数据为准，并在 changelog 标注。
 - 网页只绑定 `127.0.0.1`，不对外网开放；skill 内容不含原始响应、凭据或模型权重。需要给其他机器用时，先确认隐私边界，不要直接把服务暴露到公网。
 

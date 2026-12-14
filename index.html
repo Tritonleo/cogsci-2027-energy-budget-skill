@@ -26,22 +26,22 @@
 <main class="wrap">
   <section class="hero">
     <div class="hero-copy">
-      <div class="kicker">MULTI-AI COLLABORATION SKILL · v1.2.0</div>
+      <div class="kicker">MULTI-AI COLLABORATION SKILL · v1.2.1</div>
       <h1>能量预算 × 语言模型<br>风险选择项目</h1>
       <p class="lede">
         把项目原则、行为规范、写作指南、项目地图和当前进度打包给下一个接手的 AI。
         它回答三个问题：<strong>不能做什么</strong>、<strong>应该怎么写</strong>、<strong>现在做到哪</strong>。
       </p>
       <div class="hero-actions">
-        <a class="btn primary" href="skill.zip" download>下载 Skill（51.5 KB）</a>
+        <a class="btn primary" href="skill.zip" download>下载 Skill（52.4 KB）</a>
         <a class="btn ghost" href="SKILL">先读 SKILL.md</a>
       </div>
       <div class="hero-meta">
-        <span>更新 2026-12-14 20:45</span>
+        <span>更新 2026-12-14 20:48</span>
         <span class="dot"></span>
-        <span>构建 2026-12-14 20:46</span>
+        <span>构建 2026-12-14 20:48</span>
         <span class="dot"></span>
-        <span>SHA256 39e4335d5f1a</span>
+        <span>SHA256 3eaaa3b88cdc</span>
       </div>
     </div>
 
@@ -78,8 +78,8 @@
     </div>
     <div class="download-side">
       <a class="btn primary big" href="skill.zip" download>下载 skill.zip</a>
-      <span class="muted">v1.2.0 · 51.5 KB</span>
-      <span class="mono tiny">39e4335d5f1a69fec22074e80fc3b44782fe5a0ac57e7de6639f002f1f5c3a5c</span>
+      <span class="muted">v1.2.1 · 52.4 KB</span>
+      <span class="mono tiny">3eaaa3b88cdc7e6c4c06dd808069802e46bcd9b54d54874e6c4c0cb6aaba3d54</span>
     </div>
   </section>
 
@@ -198,6 +198,8 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
 <ul><li><strong>7B 给数后 48/48（分支 pilot）</strong>：能稳定比较已给出的两个计数，且不随标签/位置改变；基础版只有 25/48。方向像“卡在计数”而非“会算不用”。但样本 1/格、Windows 构建、分项计数被截断，<strong>不能当确认性结论</strong>；需独立复核 + 迁移检验。</li><li><strong>3B 的末句顺序/标签依赖</strong>：固定选乙可以被倒转枚举、去掉枚举改变；说明“平衡标签后的 50%”可能掩盖位置/线索偏好。文献已报告类似现象，本项目证据限于这批题/模型/解码。</li><li><strong>1.5B 的算式—比较分离</strong>：开放算式 21/24，二元判断 14/24；可能涉及比较/答法/阈值，不是“算术能力”单一结论。数字探针（六总数 × 四格式）已设计未跑。</li><li><strong>7B 的格式截断</strong>：v1.3 预试有 97 条达 16 token 上限；阈值选择 pilot 的计数题 0/24 有效。需要更长输出上限或改输出要求的新版本，不能直接改正式配置。</li><li><strong>普遍位置偏好</strong>：0.5B/1.5B/3B 均有首位或次位偏好；这是测量问题，不是风险偏好证据。</li></ul>
 <h2>9. 巡检记录</h2>
 <p>&lt;!-- AUTO-UPDATE:START --&gt;</p>
+<h3>2026-12-14 20:47 · 上线 GitHub Pages</h3>
+<ul><li>新建公开仓库 <code>Tritonleo/cogsci-2027-energy-budget-skill</code>；站点 <code>https://tritonleo.github.io/cogsci-2027-energy-budget-skill/</code></li><li>内容只含 skill 文档、进度摘要、<code>skill.zip</code>、<code>api/status.json</code>；无原始响应/权重/凭据</li><li>新增 <code>scripts/build_site.py</code>（静态导出）与 <code>scripts/publish_site.ps1</code>（重建→提交→推送，有变化才提交）</li><li>研究仓库无变化：main 仍 <code>c454df2</code>，分支 <code>experiment/threshold-pilot-01</code> 仍 <code>d227699</code></li><li>下一步不变：lead 决定 v1.3 修复 vs threshold_choice 转向</li></ul>
 <h3>2026-12-14 19:28 · 阈值选择 pilot 已提交（分支，未合并）</h3>
 <ul><li>新分支提交：<code>experiment/threshold-pilot-01</code> 上 <code>d227699</code>（在 <code>cf6cd26</code> 之后）；main 未变（<code>c454df2</code>）</li><li>新增：<code>experiments/threshold_choice/{run_pilot.py,analyze_pilot.py}</code>、<code>reports/threshold-pilot-01/</code>、<code>results/pilot-energy-{15b,3b,7b}-01/</code>（各 120 条）</li><li>规模：相对 main 38 文件、+2,916 行；360 次调用、0 技术错误、14 分 38 秒</li><li>关键数字（转述分支报告）：基础版 23/21/25（≤24/48 基线）；给数版 25/35/<strong>48</strong>（7B 换标签/位置均 24/24）；分项计数 0/24 有效（16 token 截断）</li><li>skill 更新：progress §1.1 重写；changelog 追加；未改版本号主体（仅进度）</li><li>约束：本地在该分支且有未跟踪文件；不要切换/提交；复核用独立 worktree</li><li>下一步：分支作者先修分项测量；lead 决定 v1.3 修复 vs 转向</li></ul>
 <h3>2026-12-14 19:20 · 并行分支开始跑 pilot（未提交）</h3>
@@ -246,6 +248,8 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
     <div class="doc-panel compact">
       <h1>Skill 变更日志</h1>
 <blockquote>由每日巡检任务或人工维护。最新条目在最上面。只记录“仓库新变化、对 skill 的更新、当前进度要点”；不改写历史。</blockquote>
+<h2>2026-12-14 20:47 · 发布到 GitHub Pages</h2>
+<ul><li>新建公开仓库 <code>Tritonleo/cogsci-2027-energy-budget-skill</code>（Pages 从 <code>main</code> 根目录发布）</li><li>线上：&lt;https://tritonleo.github.io/cogsci-2027-energy-budget-skill/&gt;；下载 <code>…skill.zip</code>；状态 <code>…api/status.json</code></li><li>内容：<code>index.html</code> + 8 个文档页 + <code>skill.zip</code> + <code>api/status.json</code> + <code>.nojekyll</code>；由 <code>scripts/build_site.py</code> 从 Markdown 生成，<code>scripts/publish_site.ps1</code> 负责重建、提交、推送</li><li>边界：只发布文档与进度摘要，不含原始响应、提示全文、权重、凭据</li><li>skill 版本：1.2.0</li></ul>
 <h2>2026-12-14 19:28 · 阈值选择 pilot 提交（分支，未合并）</h2>
 <ul><li>分支：<code>experiment/threshold-pilot-01</code> → <code>d227699</code>（<code>cf6cd26</code> 之后）；main 仍 <code>c454df2</code></li><li>新增：<code>run_pilot.py</code>、<code>analyze_pilot.py</code>、<code>reports/threshold-pilot-01/</code>（README、summary.csv、states.csv）、<code>results/pilot-energy-{15b,3b,7b}-01/</code>（各 120 条，含 base/given 拆分）</li><li>规模：相对 main 38 文件、+2,916 行；360 次调用、0 错误、14 分 38 秒；Windows CPU 构建</li><li>结果（转述分支报告，未独立复核）：基础版 23/21/25（基线 24/48）；给数版 25/35/48；7B 给数版 48/48、换标签与位置 24/24、12/12 状态全对；分项计数 0/24 有效（16 token 截断）</li><li>skill 更新：progress §1.1 重写、changelog 追加</li><li>约束：本地在该分支且工作区有未跟踪 <code>src/retest_win.py</code>；不要切换/提交；复核用独立 worktree</li><li>下一步：修分项测量 → 扩样本/加对照/迁移检验；lead 决定是否转向</li></ul>
 <h2>2026-12-14 19:20 · 并行分支开始跑 pilot（未提交）</h2>
@@ -282,7 +286,7 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
 <footer class="footer">
   <div class="wrap footer-inner">
     <span>CogSci 2027 · 能量预算 × LLM 风险选择 · 多 AI 协作 skill</span>
-    <span class="mono">v1.2.0 · 2026-12-14 20:45</span>
+    <span class="mono">v1.2.1 · 2026-12-14 20:48</span>
   </div>
 </footer>
 

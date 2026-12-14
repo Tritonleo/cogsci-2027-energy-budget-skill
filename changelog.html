@@ -26,6 +26,8 @@
     <div class="doc-panel" style="max-height:none;margin-top:18px">
       <h1>Skill 变更日志</h1>
 <blockquote>由每日巡检任务或人工维护。最新条目在最上面。只记录“仓库新变化、对 skill 的更新、当前进度要点”；不改写历史。</blockquote>
+<h2>2026-12-14 20:47 · 发布到 GitHub Pages</h2>
+<ul><li>新建公开仓库 <code>Tritonleo/cogsci-2027-energy-budget-skill</code>（Pages 从 <code>main</code> 根目录发布）</li><li>线上：&lt;https://tritonleo.github.io/cogsci-2027-energy-budget-skill/&gt;；下载 <code>…/skill.zip</code>；状态 <code>…/api/status.json</code></li><li>内容：<code>index.html</code> + 8 个文档页 + <code>skill.zip</code> + <code>api/status.json</code> + <code>.nojekyll</code>；由 <code>scripts/build_site.py</code> 从 Markdown 生成，<code>scripts/publish_site.ps1</code> 负责重建、提交、推送</li><li>边界：只发布文档与进度摘要，不含原始响应、提示全文、权重、凭据</li><li>skill 版本：1.2.0</li></ul>
 <h2>2026-12-14 19:28 · 阈值选择 pilot 提交（分支，未合并）</h2>
 <ul><li>分支：<code>experiment/threshold-pilot-01</code> → <code>d227699</code>（<code>cf6cd26</code> 之后）；main 仍 <code>c454df2</code></li><li>新增：<code>run_pilot.py</code>、<code>analyze_pilot.py</code>、<code>reports/threshold-pilot-01/</code>（README、summary.csv、states.csv）、<code>results/pilot-energy-{15b,3b,7b}-01/</code>（各 120 条，含 base/given 拆分）</li><li>规模：相对 main 38 文件、+2,916 行；360 次调用、0 错误、14 分 38 秒；Windows CPU 构建</li><li>结果（转述分支报告，未独立复核）：基础版 23/21/25（基线 24/48）；给数版 25/35/48；7B 给数版 48/48、换标签与位置 24/24、12/12 状态全对；分项计数 0/24 有效（16 token 截断）</li><li>skill 更新：progress §1.1 重写、changelog 追加</li><li>约束：本地在该分支且工作区有未跟踪 <code>src/retest_win.py</code>；不要切换/提交；复核用独立 worktree</li><li>下一步：修分项测量 → 扩样本/加对照/迁移检验；lead 决定是否转向</li></ul>
 <h2>2026-12-14 19:20 · 并行分支开始跑 pilot（未提交）</h2>

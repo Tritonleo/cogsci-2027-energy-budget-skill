@@ -1,18 +1,18 @@
 {
   "skill": {
     "name": "cogsci-2027-energy-budget",
-    "version": "1.2.0",
-    "updated_at": "2026-12-14T20:45:00+08:00",
-    "built_at": "2026-12-14T20:46:31+08:00",
-    "content_sha256": "958eb8f5ea8a9e05805d2497c4ae0010485d159bc59320f13538584b4cce95f8",
+    "version": "1.2.1",
+    "updated_at": "2026-12-14T20:48:00+08:00",
+    "built_at": "2026-12-14T20:48:02+08:00",
+    "content_sha256": "639c427efc44a84979730c93337d8f90c8e052f15f541b57600ddad06377b489",
     "files": {
-      "SKILL.md": "7843dac2ae2bdf1116e481be2daa569933e007144fee47b3b4bcaeb565206c87",
-      "README.md": "05949664b5000d6b742a6644200a999a44ed1571cb259ed70d10c94660574a02",
+      "SKILL.md": "74805c6d0a30d86c49c532bc6fa310d9fe70e7b555ab7a86d7cbd68147f77b91",
+      "README.md": "fc580c9461363ca9a15831d00c467e915e8b5bc6e64ae4eddc130c8e743cac90",
       "references/agent-brief.md": "1a494d74fa42e1e93d46a5e9fda9eaa6969d81475ab43b204dbbc230b730003b",
-      "references/changelog.md": "7f3076e9c012bbc248e60e8e09d84f0ac969ad243e220faa13bc81b2d73686ab",
+      "references/changelog.md": "3994dc7d509e1d1a10607449d3e802c1a383fad866840718a8982ca238ec1938",
       "references/collaboration.md": "53615a835ba11d5172067a67cd96f621a5d6e492a282c05119b8f3d14e0a37cb",
       "references/experiment.md": "2341266f5bec1cfcf40a7630949de884865250f7c40c35fb5b6a2288d23f413b",
-      "references/progress.md": "91dc6d75b34cb5fd279b1d19678e1dc1b0d50885a133b45bc775c5ae975c2fc2",
+      "references/progress.md": "2bf248bd0f2f0687fc8866390a1a5c06a16d28a7b7f83ab972be24610e5e6ec0",
       "references/project-map.md": "5c833a65e36f3c80c8215dc0889bf072d9158d4de684861201b447573ea0803b",
       "references/writing.md": "1cc92cd762a475e501705644cb607442fa0ba504591089db28d847bbfe33391a"
     },
@@ -101,9 +101,9 @@
   "download": {
     "url": "skill.zip",
     "filename": "skill.zip",
-    "bytes": 52730,
-    "sha256": "39e4335d5f1a69fec22074e80fc3b44782fe5a0ac57e7de6639f002f1f5c3a5c",
-    "version": "1.2.0",
+    "bytes": 53673,
+    "sha256": "3eaaa3b88cdc7e6c4c06dd808069802e46bcd9b54d54874e6c4c0cb6aaba3d54",
+    "version": "1.2.1",
     "available": true
   },
   "docs": [
@@ -157,5 +157,5 @@
     }
   ],
   "health": "ok",
-  "generated_at": "2026-12-14T20:46:31+08:00"
+  "generated_at": "2026-12-14T20:48:02+08:00"
 }
