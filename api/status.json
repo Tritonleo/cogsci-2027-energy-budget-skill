@@ -3,7 +3,7 @@
     "name": "cogsci-2027-energy-budget",
     "version": "1.2.0",
     "updated_at": "2026-12-14T20:45:00+08:00",
-    "built_at": "2026-12-14T20:43:23+08:00",
+    "built_at": "2026-12-14T20:46:31+08:00",
     "content_sha256": "958eb8f5ea8a9e05805d2497c4ae0010485d159bc59320f13538584b4cce95f8",
     "files": {
       "SKILL.md": "7843dac2ae2bdf1116e481be2daa569933e007144fee47b3b4bcaeb565206c87",
@@ -102,7 +102,7 @@
     "url": "skill.zip",
     "filename": "skill.zip",
     "bytes": 52730,
-    "sha256": "6f4af1d866af7d6cfe6016b470527dece8507654c654713c2b8a8a357559fb37",
+    "sha256": "39e4335d5f1a69fec22074e80fc3b44782fe5a0ac57e7de6639f002f1f5c3a5c",
     "version": "1.2.0",
     "available": true
   },
@@ -157,5 +157,5 @@
     }
   ],
   "health": "ok",
-  "generated_at": "2026-12-14T20:43:23+08:00"
+  "generated_at": "2026-12-14T20:46:31+08:00"
 }
