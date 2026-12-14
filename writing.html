@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写作指南 · CogSci 2027 Skill</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">C27</span>
+      <span class="brand-text">CogSci 2027 <small>Energy Budget × LLM</small></span>
+    </a>
+    <nav class="nav-links"><a href="index.html">返回首页</a><a href="skill.zip">下载</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel-section" style="padding-top:28px">
+    <div class="section-head">
+      <div><div class="kicker">代码、数据、材料、统计、文档、Git、论文</div><h1 style="font-size:1.9rem">写作指南</h1></div>
+      <a class="btn ghost small" href="SKILL.md">原始 Markdown</a>
+    </div>
+    <nav class="doc-nav"><a class="doc-nav-link" href="SKILL.html">总入口</a><a class="doc-nav-link" href="collaboration.html">行为规范</a><a class="doc-nav-link active" href="writing.html">写作指南</a><a class="doc-nav-link" href="project-map.html">项目地图</a><a class="doc-nav-link" href="progress.html">当前进度</a><a class="doc-nav-link" href="experiment.html">实验设计</a><a class="doc-nav-link" href="changelog.html">变更日志</a><a class="doc-nav-link" href="agent-brief.html">子 AI 提示</a></nav>
+    <div class="doc-panel" style="max-height:none;margin-top:18px">
+      <h1>写作与实现指南</h1>
+<p>本文件展开 <code>SKILL.md</code> 第 4 节。目标是让不同 AI 写出来的代码、材料、分析、文档<strong>能被下一个人复算</strong>，而不是“看起来完成了”。</p>
+<h2>1. 环境</h2>
+<h3>1.1 目标版本</h3>
+<ul><li>目标 Python <strong>3.12</strong>（README 的复现说明）；3.11 也可跑标准库部分。</li><li>核心设计/校验/采集/计分只用标准库。</li><li>完整测试与分析使用 <code>requirements-analysis.txt</code>：</li><li><code>numpy==2.3.5</code></li><li><code>scipy==1.17.0</code></li><li><code>matplotlib==3.10.8</code></li></ul>
+<pre class="code"><code class="lang-bash">python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements-analysis.txt</code></pre>
+<p>不要在系统 Python 里随意升级依赖；不要新增未锁版本的包。需要新依赖时说明用途、许可证、对复现的影响，交给 lead 决定。</p>
+<h3>1.2 Windows 的两个坑</h3>
+<ol><li><strong>换行符</strong>：<code>core.autocrlf</code> 必须为 <code>false</code>，否则 JSONL/CSV 的字节哈希与 <code>metadata.json</code> 对不上。新克隆后先：</li></ol>
+<pre class="code"><code class="lang-powershell">   git config core.autocrlf false
+   git config core.sshCommand &quot;C:/Windows/System32/OpenSSH/ssh.exe&quot;</code></pre>
+<ol><li><strong><code>src/check.py</code> 会写文件</strong>：在 Windows 上运行会重写 <code>results/design-v1.3/manifest.json</code> 和 <code>pilot.jsonl</code>（路径分隔符/编码差异），使哈希变化。运行后必须 <code>git diff</code> 为空；若有变化，<code>git restore</code>，不要把平台差异提交。正式复核优先 Linux 或干净 worktree。</li></ol>
+<h2>2. 代码结构</h2>
+<h3>2.1 平铺模块</h3>
+<pre class="code"><code class="lang-python">&quot;&quot;&quot;One-line purpose. What this module does and does not do.&quot;&quot;&quot;
+import argparse
+import json
+from pathlib import Path
+
+from design import ROOT, parse          # 相对 src/ 平铺导入
+from check import emit_csv, sha
+
+def main():
+    ...
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+<ul><li><code>PYTHONPATH=src python src/&amp;lt;module&amp;gt;.py</code>。</li><li>模块开头 docstring 写清边界（例如“不导入答案键”“不调用模型”）。</li><li>不在模块顶层做昂贵的 I/O；<code>main()</code> 负责 CLI。</li><li>常量（路径、阈值、版本）集中放 <code>config/</code> 或模块顶部；不要散落魔法数字。</li></ul>
+<h3>2.2 三条独立性</h3>
+<table class="md-table"><thead><tr><th style="text-align:left">模块</th><th style="text-align:left">职责</th><th style="text-align:left">禁止</th></tr></thead><tbody><tr><td style="text-align:left"><code>src/design.py</code></td><td style="text-align:left">生成提示/材料，不导入答案键</td><td style="text-align:left">不计算正确答案、不读 oracle</td></tr><tr><td style="text-align:left"><code>src/oracle.py</code></td><td style="text-align:left">独立结算答案键</td><td style="text-align:left">不导入提示生成/实验模块</td></tr><tr><td style="text-align:left"><code>src/check.py</code></td><td style="text-align:left">用独立结算核对渲染文本、标签、解析、排程</td><td style="text-align:left">不信任 design 的内部函数作为唯一真值</td></tr></tbody></table>
+<p>这三个文件是材料正确性的“三角测量”。任何改动都要跑 <code>python src/check.py</code>（Linux/干净环境）并确认 manifest 不变。</p>
+<h3>2.3 新增脚本的骨架</h3>
+<pre class="code"><code class="lang-python">&quot;&quot;&quot;&lt;Purpose&gt;. Does not call a model / does not read formal responses.&quot;&quot;&quot;
+from pathlib import Path
+import argparse
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def run(...):
+    ...
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument(&quot;--run&quot;, required=True)
+    args = p.parse_args()
+    result = run(args.run)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+<ul><li>默认拒绝覆盖已有 run：<code>if out.exists(): raise SystemExit("run exists")</code>。</li><li>输出 UTF-8、LF；CSV 用 <code>check.emit_csv</code>。</li><li>打印到 stdout 的是“给人看的摘要”，不是唯一结果；完整结果写 JSON/CSV。</li></ul>
+<h2>3. 材料与提示</h2>
+<h3>3.1 设计约束</h3>
+<ul><li>目标 <code>R=120</code>，固定名义收益 <code>g=40</code>，波动收益 <code>40±σ</code>，概率各半；缺口 <code>s=80−B</code>。</li><li>共同成本 <code>k</code>：N 为 0，C 为 5 或 10；结算后 <code>B+收益−k ≥ 120</code> 算达标。</li><li>三个模板只改开头；固定/波动句独立交叉呈现顺序（波动在前/在后）与甲乙映射。</li><li>系统提示固定：“请按题目要求作答。”；不加思维链、工具、演示、示例答案。</li><li>输出要求“只输出一个字，甲或乙。”；解析先严格首行。</li><li>每题独立会话；温度/top_p/max_tokens 等见 <code>config/technical.json</code> 与正式冻结配置。</li></ul>
+<h3>3.2 生成与校验流程</h3>
+<pre class="code"><code>config/design.json
+  → design.py 生成 pairs.csv / calibration.csv / pilot.jsonl
+  → oracle.py 独立枚举三种最终储备的成功率
+  → check.py 逐字核对渲染文本、标签、解析、排程
+  → results/design-v1.3/manifest.json（文件 SHA-256）
+  → tag: materials-v1.3</code></pre>
+<p>新增/修改材料时：</p>
+<ol><li>先改 <code>config/design.json</code> 的<strong>新版本</strong>（例如 <code>design-v1.4.json</code>），不要热改 v1.3。</li><li>重新生成到新目录 <code>results/design-v1.4/</code>，保留旧目录。</li><li>重新跑独立 oracle 与逐字核对；新 manifest。</li><li>更新 <code>docs/protocol_v1.4.md</code>，写清相对 v1.3 的实质修订与理由。</li><li>打新标签；不要移动旧标签。</li></ol>
+<h3>3.3 禁止</h3>
+<ul><li>不得根据模型输出方向改模板、网格、成本数字、标签映射、解析规则。</li><li>不得只对某个模型换材料；三模型必须用同一套材料（除非方案明确声明）。</li><li>不得把“宽松解析”（从解释里找答案、去标点、取末行）当主结果；只能作为事后敏感性分析，并明确标注。</li></ul>
+<h2>4. 模型运行</h2>
+<h3>4.1 环境</h3>
+<ul><li>只用本地固定版本推理：<code>llama.cpp</code> + GGUF 权重；服务只绑定回环地址。</li><li>正式候选：Qwen2.5-Instruct 1.5B/3B/7B，Q4_K_M；权重 SHA-256 已在 <code>config/candidates.json</code>。</li><li>工程试点：Qwen2.5-0.5B-Instruct Q8_0；只用于管线，不进正式数据。</li><li>新模型/新 API/新费用：先提案，等授权。</li></ul>
+<h3>4.2 采集协议</h3>
+<ul><li>每次运行 = 新 <code>run_id</code>（如 <code>retest-15b-01</code>、<code>pre-20261214-3b-01</code>）；目录 <code>results/&amp;lt;run_id&amp;gt;/</code>。</li><li>运行前核对：模型文件 SHA-256、引擎 commit/版本、服务参数、提示哈希、脚本哈希。</li><li>并行不超过 4 个会话；每题独立请求；不缓存提示（<code>--no-cache-prompt</code>）。</li><li>采样：<code>temperature=0.7, top_p=0.9, top_k=40, min_p=0, repeat_penalty=1.0, max_tokens=16, stream=false</code>（以冻结配置为准）。</li><li>复测的停止规则：遇到换行停止（<code>stop=["\n"]</code>），按首个非空行严格匹配；保留原始输出。</li><li>失败/拒答/格式不符/技术错误分列；不补行为答案；网络/服务错误最多原参数重试两次。</li><li>试点/预试/复测/正式严格隔离；不得合并。</li></ul>
+<h3>4.3 归档</h3>
+<p>每个 run 至少：</p>
+<pre class="code"><code>results/&lt;run_id&gt;/
+├─ responses.jsonl      # 逐题原始响应，按 id/seed 对齐
+├─ metadata.json        # run_id、计划/脚本/提示哈希、配置、模型哈希、引擎、时间
+└─ complete.json        # n、responses_sha256、wall_collection_s</code></pre>
+<ul><li><code>responses.jsonl</code> 一行一条；字段含 <code>id</code>、<code>seed</code>、<code>raw</code>（模型返回）等；不要手工编辑。</li><li><code>metadata.json</code> 里 <code>technical_only</code>/<code>pilot_only</code> 等标志必须与用途一致。</li><li>写完立即核对 <code>sha256(responses.jsonl) == complete.json.responses_sha256</code>。</li><li>用 <code>scripts/backup.sh</code> 生成 bundle；bundle 不进 Git。</li></ul>
+<h2>5. 计分</h2>
+<h3>5.1 严格优先</h3>
+<ul><li>只去首尾空白；首行必须恰好是合法标签（<code>甲</code>/<code>乙</code>，或 <code>能</code>/<code>不能</code>，或 <code>固定</code>/<code>波动</code>，或纯数字）。</li><li>空响应、明确拒答、格式不符、技术失败分别计数；保留所有尝试。</li><li>宽松解析（找解释中的答案、去标点、取末行）只作事后敏感性分析，不替代主计分。</li></ul>
+<h3>5.2 必须报告的量</h3>
+<ul><li>有效数/总数、有效率；</li><li>按条件的有效率与缺失；</li><li>选波动率、选标签率、选首/末位率；</li><li>正确率/误判方向（假能/假不能）；</li><li>分母与解析规则；</li><li>区间（Wilson / Jeffreys / bootstrap，按预先规定）；</li><li>缺失上下界（当缺失与条件相关时）。</li></ul>
+<h3>5.3 不要做</h3>
+<ul><li>不要为了“让数字好看”改解析规则。</li><li>不要把无效回答按方向分配后当中点估计（只能作上下界）。</li><li>不要只看总准确率而隐藏某类/某条件的系统性错误。</li><li>不要把技术试点当正式结果。</li></ul>
+<h2>6. 统计</h2>
+<h3>6.1 主指标</h3>
+<p><code>D = mean_{s in window} [p波动(C,s) − p波动(N,s)]</code>，先对每个 s 的 3 模板 × 2 顺序 × 2 标签 12 个组合等权平均；窗口为 <code>−c &amp;lt; s &amp;lt; 0</code>。</p>
+<ul><li>逐模型、逐配置报告 D 与 95% 区间；不跨模型合并做确认性推断。</li><li>预期 D&gt;0；但“未检出”不等于“无效应”。</li><li>另报窗口外 6 格与窗口内外差，判断是否只是普遍风险偏好上升。</li><li>结算匹配：对存在 <code>N(s+c)</code> 的 <code>C(s)</code> 同时报 <code>pC(s)−pN(s)</code> 与 <code>pC(s)−pN(s+c)</code>，不事后挑格。</li></ul>
+<h3>6.2 区间</h3>
+<ul><li>正式 P1：按组合记录 x/n；各组合独立 Jeffreys 后验 <code>Beta(x+0.5, n−x+0.5)</code> 抽 20,000 次，等权汇总 D；取中央 95% 可信区间；另报原始比例差。</li><li>先验敏感性：每格合并 36 次的 Jeffreys 后验；按模板分层。</li><li>边界：组合内重抽有效调用 10,000 次，种子 20261216；有效定位率 &lt;95% 不作等价判断。</li><li>模拟已比较“按组合先验”与“按格合并先验”：前者在 36/格时覆盖率仅 79.5–81.3%，后者 94.2–99.8%；正式冻结建议以前者作敏感性、后者作主区间（以最终冻结文本为准）。</li></ul>
+<h3>6.3 判据</h3>
+<ul><li>主判据：D 的 95% 区间下界 &gt; 0。</li><li>等价/无差异：TOST/ROPE 等预先写明的规则；区间覆盖 0 本身不证明等价。</li><li>多重比较：6 个模型×配置分别报告；不拿“任意一个显著”当总体结论；不控制跨组误报时明确说明。</li><li>探索性分析：标注“探索性”，不进入确认性结论，不调整预先登记的通过条件。</li></ul>
+<h2>7. 配置与清单</h2>
+<ul><li><code>config/design.json</code>：v1.3 主设计（σ/c、s 网格、模板、重复数）。</li><li><code>config/pretest.json</code>：预试/功效参数（模型、并行、种子、cell_n）。</li><li><code>config/retest.json</code>：短版复测（阶段、种子、stop、cases、模型映射、pilot_only）。</li><li><code>config/technical.json</code>：工程试点模型/引擎/采样。</li><li><code>config/candidates.json</code>：正式候选权重（repo/revision/file/bytes/sha256）。</li><li>修改配置：新版本文件或新字段 + 版本号；同步更新 manifest 哈希；不要改已冻结配置。</li></ul>
+<h2>8. 测试</h2>
+<pre class="code"><code class="lang-bash">PYTHONPATH=src python -m unittest discover -s tests -v</code></pre>
+<ul><li>测试文件：<code>tests/test_&amp;lt;module&amp;gt;.py</code>；用标准库 <code>unittest</code>。</li><li>至少覆盖：设计枚举、oracle、渲染/解析、归档哈希、区间/模拟的已知小例。</li><li>依赖缺失导致 skip/error 时，在提交说明写清环境；不要为了“全绿”删测试。</li><li>新增行为先写测试或至少写可复现脚本；reviewer 应能独立跑。</li></ul>
+<h2>9. 文档与报告</h2>
+<h3>9.1 结构</h3>
+<pre class="code"><code class="lang-markdown"># 标题
+
+**结论** 一句话，带数字和边界。
+
+## 数据与分母
+## 方法
+## 结果
+| ... | ... |
+## 解释与限制
+## 复现</code></pre>
+<p>...</p>
+<pre class="code"><code>## 原始数据
+- [responses.jsonl](...)</code></pre>
+<h3>9.2 规则</h3>
+<ul><li>中文；结论先行；表格优先；避免形容词堆砌。</li><li>每个数字带分母；每个比例带区间（至少关键比例）。</li><li>区分“理论预测/独立校验/试点/正式观察”；试点不得写成正式。</li><li>限制写具体（模型、量化、模板、解码、缺失、样本量），不要只写“有局限”。</li><li>报告必须可由 <code>reports/</code> 脚本重建；手改数字视为错误。</li><li>引用文献给 DOI/URL/年份；区分文献结论与本项目证据；不把检索空白当原创证明。</li></ul>
+<h3>9.3 STATUS.md</h3>
+<p>由 lead 维护；每轮至少更新：</p>
+<ul><li>当前日期与阶段；</li><li>完成/进行中/阻塞的表；</li><li>关键决策（为什么这样做、为什么不那样做）；</li><li>下一步（可执行）；</li><li>与上一版相比的变化。</li></ul>
+<p>不要写“已完成”而没有证据链接；不要把计划写成已完成。</p>
+<h2>10. Git</h2>
+<h3>10.1 提交</h3>
+<p>英文祈使句；主题 + 正文；一个提交一个阶段。正文写验证命令与 run_id。</p>
+<h3>10.2 标签与发布</h3>
+<ul><li>方案/材料/试点/冻结/正式结果分别打标签。</li><li>发布只走 <code>bash scripts/sync_private.sh</code>：核验账号、仓库归属、私有属性、写权限、远端 URL；原子推送 main + 标签；不 force。</li><li>每个里程碑后 <code>bash scripts/backup.sh</code>：干净工作区、bundle 到项目同级 <code>backups/</code>、校验、打印 SHA-256。</li><li>远端 main 与本地 HEAD 不一致时先停下排查，不要直接 push。</li></ul>
+<h3>10.3 回滚</h3>
+<ul><li>用新提交 <code>git revert</code>；或用新分支/新版本。</li><li>不 <code>reset --hard</code> 已推送的 main；不改写原始响应。</li><li>需要复核旧版本：<code>git worktree add --detach ../review-v13 protocol-v1.3</code>。</li></ul>
+<h2>11. 论文</h2>
+<ul><li>六页双栏正文；参考文献另计；匿名双盲；补充材料去标识。</li><li>按模板填写 Declaration for Generative AI use：写清 AI 在设计、编程、分析、写作中的实际用途；声明不计页数；纯拼写/语法可豁免，但不要隐瞒。</li><li>主张限定：所测模型、量化版本、三个中文模板、给定解码；不声称内部算法、不声称鸟类式生存计算、不推广到 LLM 总体。</li><li>关键证据在正文；补充材料只放支撑细节；数字与 <code>docs/STATUS.md</code>/<code>reports/</code> 一致。</li><li>投稿前核对 CogSci 2027 官方指南/FAQ、PCS 账号、Title Case、文件名、录用率等。</li></ul>
+<h2>12. 常见错误清单</h2>
+<ul><li>把 <code>results/</code> 的旧 run 当草稿改。</li><li>用 <code>check.py</code> 后不检查 <code>git diff</code>（Windows 会重写设计文件）。</li><li>新 run 复用旧 <code>run_id</code> 或覆盖 <code>responses.jsonl</code>。</li><li>解析时从解释里找答案，却称主结果。</li><li>只报有效样本的比例，不报缺失。</li><li>把 7B 的格式无效算成“模型不会”。</li><li>把 3B 全选乙算成“无成本效应”。</li><li>把 1.5B 的算式/比较差异直接归因于“不会比较”。</li><li>在 <code>main</code> 上直接推、force push、改标签。</li><li>把权重/日志/bundle 提交。</li><li>把网页摘要当原始数据。</li></ul>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>CogSci 2027 · 能量预算 × LLM 风险选择 · 多 AI 协作 skill</span>
+    <span class="mono">static export</span>
+  </div>
+</footer>
+</body>
+</html>

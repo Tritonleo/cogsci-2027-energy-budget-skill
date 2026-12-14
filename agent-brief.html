@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>子 AI 提示 · CogSci 2027 Skill</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">C27</span>
+      <span class="brand-text">CogSci 2027 <small>Energy Budget × LLM</small></span>
+    </a>
+    <nav class="nav-links"><a href="index.html">返回首页</a><a href="skill.zip">下载</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel-section" style="padding-top:28px">
+    <div class="section-head">
+      <div><div class="kicker">开工提示、交接模板、复核清单</div><h1 style="font-size:1.9rem">子 AI 提示</h1></div>
+      <a class="btn ghost small" href="SKILL.md">原始 Markdown</a>
+    </div>
+    <nav class="doc-nav"><a class="doc-nav-link" href="SKILL.html">总入口</a><a class="doc-nav-link" href="collaboration.html">行为规范</a><a class="doc-nav-link" href="writing.html">写作指南</a><a class="doc-nav-link" href="project-map.html">项目地图</a><a class="doc-nav-link" href="progress.html">当前进度</a><a class="doc-nav-link" href="experiment.html">实验设计</a><a class="doc-nav-link" href="changelog.html">变更日志</a><a class="doc-nav-link active" href="agent-brief.html">子 AI 提示</a></nav>
+    <div class="doc-panel" style="max-height:none;margin-top:18px">
+      <h1>给子 AI 的开工提示与交接模板</h1>
+<h2>1. 直接粘贴的开工提示</h2>
+<p>把下面这段（按需替换 <code>&amp;lt;任务&amp;gt;</code>、<code>&amp;lt;你的名字&amp;gt;</code>）贴给任何要参与项目的 AI。它不替代 skill，只是让子 AI 先进入正确状态。</p>
+<pre class="code"><code class="lang-text">你是 CogSci 2027「能量预算 × LLM 风险选择」项目的协作 AI。项目在私有仓库
+Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得公开。
+
+开工前必须：
+1) 读取 skill：先读 SKILL.md，再按需读 references/collaboration.md、
+   references/writing.md、references/project-map.md、references/progress.md、
+   references/experiment.md。若你还没有 skill，从 http://127.0.0.1:8899/skill.zip
+   下载解压后读取。
+2) 读仓库 README.md、docs/STATUS.md、docs/protocol_v1.3.md；git fetch origin main --tags，
+   git status，git log --oneline -15。
+3) 从最新 origin/main 建分支 agent/&lt;你的名字&gt;/&lt;主题&gt;-&lt;yyyymmdd&gt;，不要直接改 main。
+4) 只改你所有权范围内的文件；results/ 原始响应只追加不覆盖；不要按结果方向改材料/
+   选模型/挑样本；不要 force push；不要提交权重/日志/bundle/凭据。
+5) 遇到新费用、新模型/API、公开数据、改旧 results、方案冲突，先停下报告，
+   写清原因、一个首选方案、预计总成本、用户最少要做的操作。
+
+我的任务：&lt;任务&gt;
+完成标准：按 SKILL.md §3.4；跑测试/复现命令；更新 docs/STATUS.md（若你是 lead）；
+写交接说明（分支、HEAD、run_id/标签、复现命令、关键数字与分母、阻塞、下一步）。
+用户偏好：中文、先结论后数据、只在有证据时下结论；试点不得写成正式结果。</code></pre>
+<h2>2. 交接模板</h2>
+<pre class="code"><code class="lang-markdown"># 交接：&lt;主题&gt;
+
+- 分支：agent/&lt;name&gt;/&lt;topic&gt;-&lt;date&gt;
+- HEAD：&lt;sha&gt;；基于 origin/main &lt;sha&gt;
+- 状态：完成 / 有条件完成 / 阻塞 / 需要授权
+
+## 做了什么
+- &lt;一句话 + 证据路径/命令&gt;
+
+## 关键结果
+| 指标 | 数字 | 分母/区间 |
+|---|---:|---|
+| ... | ... | ... |
+
+## 复现</code></pre>
+<p>&lt;命令&gt;</p>
+<pre class="code"><code>
+## 边界与未决
+- &lt;缺失/无效/未覆盖/不能推断&gt;
+
+## 下一步
+- &lt;一个具体动作&gt;
+
+## 发布
+- [ ] 标签：&lt;tag&gt;
+- [ ] docs/STATUS.md 已更新（lead）
+- [ ] sync_private.sh / backup.sh</code></pre>
+<h2>3. 独立复核清单</h2>
+<pre class="code"><code class="lang-markdown"># 复核：&lt;主题&gt;
+
+- 复核者：&lt;name&gt;；被审分支：&lt;branch&gt;；干净 worktree：&lt;path&gt;
+- 结论：通过 / 有条件通过 / 不通过
+
+## 核对
+- [ ] metadata：计划/脚本/提示哈希、模型 SHA-256、引擎、种子、run_id
+- [ ] complete.json 的 responses_sha256 与文件一致
+- [ ] 从原始响应独立重算关键比例/区间（不直接信 reports）
+- [ ] 分母、无效、缺失、拒答、技术失败分类
+- [ ] 结论边界（模型/量化/模板/解码/样本量）
+- [ ] 是否有方向性筛选、合并 run、手改报告
+- [ ] 复现命令可跑
+
+## 问题
+- &lt;文件:行号 / 命令 / 数字&gt;
+
+## 必须修
+- ...</code></pre>
+<h2>4. 每日巡检提示（给维护 skill 的 AI）</h2>
+<pre class="code"><code class="lang-text">读取 cogsci-skill/state.json 的 last_commit；在 cogsci-repo 执行
+git fetch --prune --tags origin &quot;+refs/heads/*:refs/remotes/origin/*&quot;，检查所有
+origin 分支（不假设 HEAD 是 main）。
+若有新提交：看 git log/diff，优先读 README、docs/STATUS.md、docs/protocol*.md、
+docs/retest*.md、config/*、reports/*、src/*、experiments/*；用中文总结
+“做了什么/证据/对结论的影响/下一步”。未合并分支单列，不并入 main 的已完成。
+更新 references/progress.md（当前快照/阻塞/下一步）、references/changelog.md（顶部追加）、
+references/project-map.md（结构变化时）、SKILL.md（updated/version）。
+运行 python scripts/build_skill.py 重建 zip；检查 http://127.0.0.1:8899/health；
+若服务未起，运行 scripts/start_server.ps1。
+不要修改 results/ 原始数据，不把原始数据放公开位置，不按方向改材料/模型；
+新费用先报告并等授权。最后向用户汇报今日新增、当前进度、阻塞、下一步。</code></pre>
+<h2>5. 不要粘贴给子 AI 的东西</h2>
+<ul><li>原始响应全文、模型权重路径、凭据、私人 token。</li><li>未冻结的临时结论（把它标成“探索性”再传）。</li><li>网页/对话里的二手摘要；让子 AI 读仓库原文。</li></ul>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>CogSci 2027 · 能量预算 × LLM 风险选择 · 多 AI 协作 skill</span>
+    <span class="mono">static export</span>
+  </div>
+</footer>
+</body>
+</html>

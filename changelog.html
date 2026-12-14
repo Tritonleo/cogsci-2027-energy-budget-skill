@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>变更日志 · CogSci 2027 Skill</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">C27</span>
+      <span class="brand-text">CogSci 2027 <small>Energy Budget × LLM</small></span>
+    </a>
+    <nav class="nav-links"><a href="index.html">返回首页</a><a href="skill.zip">下载</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel-section" style="padding-top:28px">
+    <div class="section-head">
+      <div><div class="kicker">每次巡检的提交范围与摘要</div><h1 style="font-size:1.9rem">变更日志</h1></div>
+      <a class="btn ghost small" href="SKILL.md">原始 Markdown</a>
+    </div>
+    <nav class="doc-nav"><a class="doc-nav-link" href="SKILL.html">总入口</a><a class="doc-nav-link" href="collaboration.html">行为规范</a><a class="doc-nav-link" href="writing.html">写作指南</a><a class="doc-nav-link" href="project-map.html">项目地图</a><a class="doc-nav-link" href="progress.html">当前进度</a><a class="doc-nav-link" href="experiment.html">实验设计</a><a class="doc-nav-link active" href="changelog.html">变更日志</a><a class="doc-nav-link" href="agent-brief.html">子 AI 提示</a></nav>
+    <div class="doc-panel" style="max-height:none;margin-top:18px">
+      <h1>Skill 变更日志</h1>
+<blockquote>由每日巡检任务或人工维护。最新条目在最上面。只记录“仓库新变化、对 skill 的更新、当前进度要点”；不改写历史。</blockquote>
+<h2>2026-12-14 19:28 · 阈值选择 pilot 提交（分支，未合并）</h2>
+<ul><li>分支：<code>experiment/threshold-pilot-01</code> → <code>d227699</code>（<code>cf6cd26</code> 之后）；main 仍 <code>c454df2</code></li><li>新增：<code>run_pilot.py</code>、<code>analyze_pilot.py</code>、<code>reports/threshold-pilot-01/</code>（README、summary.csv、states.csv）、<code>results/pilot-energy-{15b,3b,7b}-01/</code>（各 120 条，含 base/given 拆分）</li><li>规模：相对 main 38 文件、+2,916 行；360 次调用、0 错误、14 分 38 秒；Windows CPU 构建</li><li>结果（转述分支报告，未独立复核）：基础版 23/21/25（基线 24/48）；给数版 25/35/48；7B 给数版 48/48、换标签与位置 24/24、12/12 状态全对；分项计数 0/24 有效（16 token 截断）</li><li>skill 更新：progress §1.1 重写、changelog 追加</li><li>约束：本地在该分支且工作区有未跟踪 <code>src/retest_win.py</code>；不要切换/提交；复核用独立 worktree</li><li>下一步：修分项测量 → 扩样本/加对照/迁移检验；lead 决定是否转向</li></ul>
+<h2>2026-12-14 19:20 · 并行分支开始跑 pilot（未提交）</h2>
+<ul><li>main HEAD：<code>c454df2</code>（未变）；分支 <code>codex/threshold-choice-diagnostics</code> 仍未合并（2 提交）</li><li>本地未提交产出：<code>results/pilot-energy-15b-01/</code>（120 条，0 错误，116.9 s）、<code>results/pilot-energy-3b-01/</code>（120 条，0 错误，241.4 s）、<code>results/pilot-energy-7b-01/</code>（仅 <code>metadata.json</code>，进行中）</li><li>未提交脚本：<code>experiments/threshold_choice/run_pilot.py</code>、<code>analyze_pilot.py</code></li><li>说明：另一个 AI 正在同一工作副本跑 threshold_choice pilot；skill 不引用其数字，未做独立复核</li><li>skill 更新：progress.md §1.1 与巡检记录；无版本号变更（仅进度）</li><li>下一步：等 7B 结束由分支作者计分/提交；lead 决定方向</li></ul>
+<h2>2026-12-14 19:04 · 发现并行分支（未合并）</h2>
+<ul><li>仓库：<code>Tritonleo/cogsci-2027-energy-budget</code>（私有，SSH）</li><li>main HEAD：<code>c454df2</code>（未变）</li><li>新分支：<code>origin/codex/threshold-choice-diagnostics</code>，2 个提交（<code>79e9522</code>、<code>cf6cd26</code>），基于 <code>c454df2</code></li><li>变更：新增 <code>experiments/threshold_choice/</code>（72 基础能量 + 48 给数对照 + agent/device 备选模块、答案、诊断/自检/复核脚本）；分支 README/STATUS 加链接；18 文件、+1,484 行</li><li>模型调用：0；未合并到 main；未改 v1.3 原始记录</li><li>本地影响：<code>cogsci-repo</code> 被另一个进程切到 <code>experiment/threshold-pilot-01</code>；不要切换/覆盖，复核用独立 worktree</li><li>skill 更新：progress.md §1.1、project-map.md §8.1、SKILL.md 并行分支提示；version 1.0.1</li><li>下一步：lead/用户决定继续 v1.3 复测还是评审转向；决定前不启动新采集/费用</li></ul>
+<h2>2026-12-14 18:44 · 首次部署基线</h2>
+<ul><li>仓库：<code>Tritonleo/cogsci-2027-energy-budget</code>（私有，SSH）</li><li>HEAD：<code>c454df2</code>（2026-12-14 16:19 +0800），27 个提交，17 个标签，126 个受版本控制文件</li><li>新增提交：无（首次快照；非增量巡检）</li><li>已归档模型调用：1,104；正式调用：0 / 6,768</li><li>本次 skill 内容：协作规范、写作指南、项目地图、当前进度、实验设计速查、子 AI 交接模板</li><li>关键进度：工程试点、三模型预试、功效模拟、3B 标签诊断、1.5B/3B 短版复测已完成；7B 复测缺失；1.5B/3B 均未过材料筛查；正式冻结/预注册未开始</li><li>校验：仓库 HEAD 与远端 <code>main</code> 一致；<code>score_retest.py 1.5B 3B</code> 可从原始响应重算；17 个标签存在</li><li>下一步：补 7B 或记录阻塞 → 三模型复测汇总 → 复测报告 → 更新 <code>docs/STATUS.md</code> → 冻结前修订</li></ul>
+<p>&lt;!-- 下一条模板：</p>
+<h2>YYYY-MM-DD HH:MM · 巡检</h2>
+<ul><li>新提交：<code>&amp;lt;old&amp;gt;..&amp;lt;new&amp;gt;</code>（N 个）</li><li>变更：&lt;提交主题/文件/新增 run/tag&gt;</li><li>对进度的影响：&lt;一句话&gt;</li><li>skill 更新：progress.md / project-map.md / experiment.md / version</li><li>校验：&lt;命令/结果&gt;</li><li>下一步：&lt;一个动作&gt;</li></ul>
+<p>--&gt;</p>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>CogSci 2027 · 能量预算 × LLM 风险选择 · 多 AI 协作 skill</span>
+    <span class="mono">static export</span>
+  </div>
+</footer>
+</body>
+</html>

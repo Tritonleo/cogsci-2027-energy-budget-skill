@@ -1,0 +1,161 @@
+{
+  "skill": {
+    "name": "cogsci-2027-energy-budget",
+    "version": "1.2.0",
+    "updated_at": "2026-12-14T20:45:00+08:00",
+    "built_at": "2026-12-14T20:43:23+08:00",
+    "content_sha256": "958eb8f5ea8a9e05805d2497c4ae0010485d159bc59320f13538584b4cce95f8",
+    "files": {
+      "SKILL.md": "7843dac2ae2bdf1116e481be2daa569933e007144fee47b3b4bcaeb565206c87",
+      "README.md": "05949664b5000d6b742a6644200a999a44ed1571cb259ed70d10c94660574a02",
+      "references/agent-brief.md": "1a494d74fa42e1e93d46a5e9fda9eaa6969d81475ab43b204dbbc230b730003b",
+      "references/changelog.md": "7f3076e9c012bbc248e60e8e09d84f0ac969ad243e220faa13bc81b2d73686ab",
+      "references/collaboration.md": "53615a835ba11d5172067a67cd96f621a5d6e492a282c05119b8f3d14e0a37cb",
+      "references/experiment.md": "2341266f5bec1cfcf40a7630949de884865250f7c40c35fb5b6a2288d23f413b",
+      "references/progress.md": "91dc6d75b34cb5fd279b1d19678e1dc1b0d50885a133b45bc775c5ae975c2fc2",
+      "references/project-map.md": "5c833a65e36f3c80c8215dc0889bf072d9158d4de684861201b447573ea0803b",
+      "references/writing.md": "1cc92cd762a475e501705644cb607442fa0ba504591089db28d847bbfe33391a"
+    },
+    "hosted": {
+      "pages": "https://tritonleo.github.io/cogsci-2027-energy-budget-skill/",
+      "repo": "https://github.com/Tritonleo/cogsci-2027-energy-budget-skill",
+      "download": "https://tritonleo.github.io/cogsci-2027-energy-budget-skill/skill.zip"
+    }
+  },
+  "repo": {
+    "name": "Tritonleo/cogsci-2027-energy-budget",
+    "path": "..\\cogsci-repo",
+    "branch": "main",
+    "head": "c454df29e3a56e1203850e5c75784dfd8e3de24f",
+    "head_short": "c454df2",
+    "head_date": "2026-12-14T16:19:05+08:00",
+    "last_commit": "c454df29e3a56e1203850e5c75784dfd8e3de24f",
+    "last_checked_at": "2026-12-14T20:45:00+08:00",
+    "commits": 27,
+    "tags": 17,
+    "tracked_files": 162,
+    "head_subject": "Retain the 3B retest, including all four invalid double-label outputs",
+    "local_branch": "experiment/threshold-pilot-01",
+    "local_head": "d2276998e5ffefbf7f2e88b364f206f015101b6c",
+    "main_subject": "Retain the 3B retest, including all four invalid double-label outputs",
+    "branches": {
+      "main": "c454df29e3a56e1203850e5c75784dfd8e3de24f",
+      "codex/threshold-choice-diagnostics": "cf6cd26bc6778695bfa8998322fedcaaedd42e43",
+      "experiment/threshold-pilot-01": "d227699"
+    },
+    "dirty_local": true,
+    "last_check_summary": {
+      "checked_at": "2026-12-14T19:27:43+08:00",
+      "new_commit_count": 0,
+      "high_signal_files": []
+    }
+  },
+  "progress": {
+    "stage": "正式冻结前的材料与测量诊断",
+    "formal_calls": 0,
+    "formal_planned": 6768,
+    "archived_calls": 1464,
+    "headline": "工程试点、三模型预试、功效模拟、3B 标签诊断、1.5B/3B 短版复测已完成；7B 复测缺失；正式冻结未开始。",
+    "blockers": [
+      "7B 短版复测缺失",
+      "1.5B/3B 复测未过材料筛查",
+      "三模型复测汇总未生成",
+      "数字比较探针未采集"
+    ],
+    "next": [
+      "补齐或记录 7B 复测阻塞",
+      "三模型齐全后生成复测汇总",
+      "写 reports/retest/README.md",
+      "更新 docs/STATUS.md",
+      "冻结前修订与预注册"
+    ],
+    "parallel_work": {
+      "branch": "experiment/threshold-pilot-01",
+      "head": "d227699",
+      "commits": 3,
+      "merged": false,
+      "pilot": {
+        "runs": [
+          "pilot-energy-15b-01",
+          "pilot-energy-3b-01",
+          "pilot-energy-7b-01"
+        ],
+        "calls": 360,
+        "errors": 0,
+        "wall_s": 878,
+        "report": "reports/threshold-pilot-01/README.md",
+        "headline": "基础版 23/21/25（基线 24/48）；给数版 25/35/48；7B 给数后 24/24 标签与位置一致；分项计数 0/24 有效"
+      },
+      "note": "未合并、未独立复核；数字转述分支报告，不作结论引用"
+    },
+    "decisions": [
+      "main 上 v1.3 复测尚未完成；不得按方向冻结",
+      "并行分支提出 threshold_choice 新方向，需 lead/用户决定评审或转向；不能自动改变 v1.3 正式计划",
+      "7B 复测缺失；三模型汇总未生成"
+    ]
+  },
+  "server": {
+    "mode": "static",
+    "hosted": "github-pages"
+  },
+  "download": {
+    "url": "skill.zip",
+    "filename": "skill.zip",
+    "bytes": 52730,
+    "sha256": "6f4af1d866af7d6cfe6016b470527dece8507654c654713c2b8a8a357559fb37",
+    "version": "1.2.0",
+    "available": true
+  },
+  "docs": [
+    {
+      "slug": "SKILL",
+      "path": "SKILL.md",
+      "title": "总入口",
+      "url": "SKILL.html"
+    },
+    {
+      "slug": "collaboration",
+      "path": "references/collaboration.md",
+      "title": "行为规范",
+      "url": "collaboration.html"
+    },
+    {
+      "slug": "writing",
+      "path": "references/writing.md",
+      "title": "写作指南",
+      "url": "writing.html"
+    },
+    {
+      "slug": "project-map",
+      "path": "references/project-map.md",
+      "title": "项目地图",
+      "url": "project-map.html"
+    },
+    {
+      "slug": "progress",
+      "path": "references/progress.md",
+      "title": "当前进度",
+      "url": "progress.html"
+    },
+    {
+      "slug": "experiment",
+      "path": "references/experiment.md",
+      "title": "实验设计",
+      "url": "experiment.html"
+    },
+    {
+      "slug": "changelog",
+      "path": "references/changelog.md",
+      "title": "变更日志",
+      "url": "changelog.html"
+    },
+    {
+      "slug": "agent-brief",
+      "path": "references/agent-brief.md",
+      "title": "子 AI 提示",
+      "url": "agent-brief.html"
+    }
+  ],
+  "health": "ok",
+  "generated_at": "2026-12-14T20:43:23+08:00"
+}

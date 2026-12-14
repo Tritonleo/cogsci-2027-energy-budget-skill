@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CogSci 2027 · 能量预算项目 Skill</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <span class="brand-mark">C27</span>
+      <span class="brand-text">CogSci 2027 <small>Energy Budget × LLM</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#download">下载</a>
+      <a href="#progress">进度</a>
+      <a href="#docs">文档</a>
+      <a href="api/status.json">API</a>
+      <a href="https://github.com/Tritonleo/cogsci-2027-energy-budget" target="_blank" rel="noreferrer">私有仓库</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker">MULTI-AI COLLABORATION SKILL · v1.2.0</div>
+      <h1>能量预算 × 语言模型<br>风险选择项目</h1>
+      <p class="lede">
+        把项目原则、行为规范、写作指南、项目地图和当前进度打包给下一个接手的 AI。
+        它回答三个问题：<strong>不能做什么</strong>、<strong>应该怎么写</strong>、<strong>现在做到哪</strong>。
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="skill.zip" download>下载 Skill（51.5 KB）</a>
+        <a class="btn ghost" href="SKILL">先读 SKILL.md</a>
+      </div>
+      <div class="hero-meta">
+        <span>更新 2026-12-14 20:45</span>
+        <span class="dot"></span>
+        <span>构建 2026-12-14 20:43</span>
+        <span class="dot"></span>
+        <span>SHA256 6f4af1d866af</span>
+      </div>
+    </div>
+
+    <aside class="status-card">
+      <div class="status-head">
+        <span class="status-dot"></span>
+        <span>项目状态</span>
+        <span class="status-tag">进行中</span>
+      </div>
+      <dl class="status-list">
+        <div><dt>阶段</dt><dd>正式冻结前的材料与测量诊断</dd></div>
+        <div><dt>正式调用</dt><dd><b>0</b> / 6768</dd></div>
+        <div><dt>已归档模型调用</dt><dd>1464</dd></div>
+        <div><dt>仓库 HEAD</dt><dd class="mono">c454df2</dd></div>
+        <div><dt>提交 / 标签 / 文件</dt><dd>27 / 17 / 162</dd></div>
+        <div><dt>最近巡检</dt><dd>2026-12-14 20:45</dd></div>
+      </dl>
+      <div class="status-foot">
+        <span class="mono">c454df29e3a56e1203850e5c75784dfd8e3de24f</span>
+        <span>Retain the 3B retest, including all four invalid double-label outputs</span>
+      </div>
+    </aside>
+  </section>
+
+  <section id="download" class="download-band">
+    <div>
+      <div class="kicker">DOWNLOAD</div>
+      <h2>一个 zip，带走全部规则和进度</h2>
+      <p>
+        解压后得到 <code>cogsci-2027-energy-budget/</code>，放入你的 agent 的 skills 目录；
+        至少完整读取 <code>SKILL.md</code>，再按需加载 <code>references/</code>。
+        内容不含原始响应、模型权重或凭据。
+      </p>
+    </div>
+    <div class="download-side">
+      <a class="btn primary big" href="skill.zip" download>下载 skill.zip</a>
+      <span class="muted">v1.2.0 · 51.5 KB</span>
+      <span class="mono tiny">6f4af1d866af7d6cfe6016b470527dece8507654c654713c2b8a8a357559fb37</span>
+    </div>
+  </section>
+
+  <section class="quickstart">
+    <div class="section-head">
+      <div>
+        <div class="kicker">QUICK START</div>
+        <h2>三步接手</h2>
+      </div>
+      <span class="section-note">仅本机回环 · 不对外网开放</span>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="step-n">01</span>
+        <h3>下载并解压</h3>
+        <p>Windows PowerShell：</p>
+        <pre class="code"><code>Invoke-WebRequest http://127.0.0.1:8899skill.zip -OutFile "$env:TEMP\cogsci-skill.zip"
+Expand-Archive "$env:TEMP\cogsci-skill.zip" -DestinationPath "$env:TEMP\cogsci-skill" -Force</code></pre>
+      </article>
+      <article class="step">
+        <span class="step-n">02</span>
+        <h3>加载 skill</h3>
+        <p>把文件夹加入 skills 目录，或让 agent 直接读 <code>SKILL.md</code>。先读这四份：</p>
+        <ul class="mini-list">
+          <li>SKILL.md</li>
+          <li>references/collaboration.md</li>
+          <li>references/writing.md</li>
+          <li>references/progress.md</li>
+        </ul>
+      </article>
+      <article class="step">
+        <span class="step-n">03</span>
+        <h3>从最新 main 开工</h3>
+        <p>建分支、读 STATUS、查进度；不要直接改 main，不要覆盖 results/ 原始数据。</p>
+        <pre class="code"><code>git fetch origin main --tags
+git switch -c agent/&lt;name&gt;/&lt;topic&gt;-&lt;yyyymmdd&gt; origin/main</code></pre>
+      </article>
+    </div>
+  </section>
+
+  <section class="prompt-section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">PASTE TO YOUR AGENT</div>
+        <h2>给子 AI 的开工提示</h2>
+      </div>
+      <button class="btn ghost small" data-copy="agent-prompt">复制</button>
+    </div>
+    <pre class="code prompt" id="agent-prompt"><code>你是 CogSci 2027「能量预算 × LLM 风险选择」项目的协作 AI。项目在私有仓库
+Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得公开。
+
+开工前必须：读 SKILL.md 与 references/collaboration.md、writing.md、progress.md；
+读仓库 README.md、docs/STATUS.md、docs/protocol_v1.3.md；git fetch 后从最新 origin/main
+建分支 agent/&lt;name&gt;/&lt;topic&gt;-&lt;yyyymmdd&gt;。只改自己所有权范围内的文件；results/ 只追加不覆盖；
+不按结果方向改材料/选模型/挑样本；不 force push；不提交权重/日志/bundle/凭据。
+遇到新费用、新模型/API、公开数据、改旧 results、方案冲突，先停下报告原因、首选方案、
+预计总成本和用户最少要做的操作。完成后按 SKILL.md §3.4 自检并写交接。</code></pre>
+  </section>
+
+  <section id="progress" class="panel-section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">CURRENT PROGRESS</div>
+        <h2>现在做到哪</h2>
+      </div>
+      <a class="btn ghost small" href="progress">单独打开</a>
+    </div>
+    <div class="doc-panel">
+      <h1>项目当前进度</h1>
+<p><strong>快照时间</strong>：2026-12-14 19:28 HKT<br><strong>仓库</strong>：<code>Tritonleo/cogsci-2027-energy-budget</code>（私有，SSH）<br><strong>main HEAD</strong>：<code>c454df2</code>（2026-12-14 16:19 +0800）<br><strong>最新分支</strong>：<code>origin/experiment/threshold-pilot-01</code> = <code>d227699</code>（3 个提交，未合并；含首个阈值选择 pilot）<br><strong>本地 checkout</strong>：<code>experiment/threshold-pilot-01</code>（另一个 AI 的并行分支；另有未跟踪 <code>src/retest_win.py</code>；不要切换/覆盖/提交）<br><strong>阶段</strong>：v1.3 仍停在“正式冻结前的材料与测量诊断”；并行提出并试跑了 threshold_choice 新方向<br><strong>v1.3 正式调用</strong>：<strong>0 / 6,768</strong><br><strong>已归档模型调用</strong>：<strong>1,464</strong> = v1.3 线 1,104（工程 192 + 预试 576 + 标签诊断 48 + 复测 288）+ 阈值选择 pilot 360</p>
+<h2>1. 状态总表</h2>
+<table class="md-table"><thead><tr><th style="text-align:left">环节</th><th style="text-align:left">状态</th><th style="text-align:left">证据/说明</th></tr></thead><tbody><tr><td style="text-align:left">v1.2 原始方案归档</td><td style="text-align:left">完成</td><td style="text-align:left"><code>docs/archive/cogsc2027_protocol_v1.2.md</code>；<code>protocol-v1.2</code></td></tr><tr><td style="text-align:left">v1.3 候选方案</td><td style="text-align:left">完成，未预注册</td><td style="text-align:left"><code>docs/protocol_v1.3.md</code>；<code>protocol-v1.3</code></td></tr><tr><td style="text-align:left">材料与独立数学核验</td><td style="text-align:left">完成</td><td style="text-align:left">18 对决策、48 个校准点、SHA manifest；<code>materials-v1.3</code></td></tr><tr><td style="text-align:left">工程试点（0.5B）</td><td style="text-align:left">完成</td><td style="text-align:left">192 次；191/192 可解析；<code>reports/tech-20261214-01/</code></td></tr><tr><td style="text-align:left">三模型预试</td><td style="text-align:left">完成，结论“不宜按原提示正式采集”</td><td style="text-align:left">576 次、479 有效；<code>reports/pretests/</code></td></tr><tr><td style="text-align:left">功效/区间模拟</td><td style="text-align:left">完成</td><td style="text-align:left">168 万 + 30 万份；<code>reports/power-v1.3/</code></td></tr><tr><td style="text-align:left">3B 标签/顺序诊断</td><td style="text-align:left">完成（事后）</td><td style="text-align:left">48 次；<code>reports/label-20261214-3b-01/</code></td></tr><tr><td style="text-align:left">1.5B 短版复测</td><td style="text-align:left">完成，未过材料筛查</td><td style="text-align:left">144 次；<code>results/retest-15b-01/</code>、<code>reports/retest/1.5B/</code></td></tr><tr><td style="text-align:left">3B 短版复测</td><td style="text-align:left">完成，未过材料筛查</td><td style="text-align:left">144 次（140 有效，4 条双标签无效）；<code>results/retest-3b-01/</code></td></tr><tr><td style="text-align:left">阈值选择提案</td><td style="text-align:left">分支已提交（未合并）</td><td style="text-align:left"><code>experiments/threshold_choice/</code>；<code>experiment/threshold-pilot-01</code></td></tr><tr><td style="text-align:left">阈值选择能量 pilot</td><td style="text-align:left">完成（360 次，未合并、未独立复核）</td><td style="text-align:left"><code>reports/threshold-pilot-01/</code>；<code>results/pilot-energy-{15b,3b,7b}-01/</code></td></tr><tr><td style="text-align:left">7B 短版复测（v1.3）</td><td style="text-align:left"><strong>缺失</strong></td><td style="text-align:left">无 <code>results/retest-7b-01</code>、无 <code>reports/retest/7B</code></td></tr><tr><td style="text-align:left">三模型复测汇总</td><td style="text-align:left"><strong>未生成</strong></td><td style="text-align:left">需三模型齐全后跑 <code>score_retest.py</code></td></tr><tr><td style="text-align:left">数字比较探针</td><td style="text-align:left">设计完成，未采集</td><td style="text-align:left"><code>results/number-probe/prompts.jsonl</code>（24 条）；<code>number-probe-plan-v1</code></td></tr><tr><td style="text-align:left">正式冻结/预注册</td><td style="text-align:left">未开始</td><td style="text-align:left">—</td></tr><tr><td style="text-align:left">正式收集</td><td style="text-align:left">0 / 6,768</td><td style="text-align:left">—</td></tr><tr><td style="text-align:left">投稿</td><td style="text-align:left">未开始</td><td style="text-align:left">CogSci 2027 截稿 2027-02-01 UTC−11</td></tr></tbody></table>
+<h2>1.1 并行工作：threshold_choice（未合并到 main）</h2>
+<p>分支 <code>origin/experiment/threshold-pilot-01</code>（<code>d227699</code>）包含 3 个提交，基于 <code>c454df2</code>：</p>
+<table class="md-table"><thead><tr><th style="text-align:left">提交</th><th style="text-align:left">内容</th></tr></thead><tbody><tr><td style="text-align:left"><code>79e9522</code></td><td style="text-align:left">提出阈值概率计算与选择的独立实验；新增 <code>experiments/threshold_choiceREADME.md</code>、<code>design.md</code>，分支 README/STATUS 加链接</td></tr><tr><td style="text-align:left"><code>cf6cd26</code></td><td style="text-align:left">加入可复现诊断、机械对照、历史复核脚本（材料/答案/自检 14 个文件）</td></tr><tr><td style="text-align:left"><code>d227699</code></td><td style="text-align:left">跑完首个三模型阈值选择能量 pilot，并归档 360 条响应与汇总</td></tr></tbody></table>
+<p>相对 main 共 38 个文件、+2,916 行。<strong>未合并、未冻结、未预注册</strong>；主干 v1.3 的材料与放行条件未改。</p>
+<h3>pilot 内容</h3>
+<ul><li>固定 Qwen2.5-Instruct Q4_K_M 三模型，各 120 次独立请求：基础版 72 题（12 状态 × 4 格式 + 每状态 2 道分项计数）、给数版 48 题（同一状态给出正确达标卡数）。</li><li>360 次全部无技术错误，合计 14 分 38 秒；Windows x64 CPU 的 llama.cpp b13171 构建，权重 SHA-256 与 <code>config/candidates.json</code> 一致。</li><li>独立试点，不计入 v1.3 预试/正式样本。</li></ul>
+<h3>结果（来自分支报告，本 skill 未独立复核）</h3>
+<table class="md-table"><thead><tr><th style="text-align:left">模型</th><th style="text-align:right">基础版选择正确</th><th style="text-align:right">给数版选择正确</th><th style="text-align:right">换标签后一致（基础/给数）</th></tr></thead><tbody><tr><td style="text-align:left">1.5B</td><td style="text-align:right">23/48</td><td style="text-align:right">25/48</td><td style="text-align:right">1/24 · 1/24</td></tr><tr><td style="text-align:left">3B</td><td style="text-align:right">21/48</td><td style="text-align:right">35/48</td><td style="text-align:right">5/24 · 17/24</td></tr><tr><td style="text-align:left">7B</td><td style="text-align:right">25/48</td><td style="text-align:right"><strong>48/48</strong></td><td style="text-align:right">11/24 · <strong>24/24</strong></td></tr></tbody></table>
+<ul><li>基础版基线：始终选乙或始终选首项都能命中 24/48；三模型都没超过。</li><li>给数版 7B 48/48，且换题面位置、换标签均 24/24 一致、12/12 状态全对；高于自检里所有程序启发式（最好 nearest_bin 10/12）。</li><li><strong>分项计数题 0/24 有效</strong>：三模型都输出推理而非单个整数，7B 24 道全部撞 16 token 上限。这是测量缺陷，不是能力证据。</li><li>12 状态 × 1 样本 × 4 格式来自同一状态，不能做确认性检验或估效应量。</li></ul>
+<h3>分支自己的结论（转述，未复核）</h3>
+<ul><li>7B 能稳定比较<strong>已给出</strong>的两个计数，但自己算不出计数；方向与“会算却不用”相反。</li><li>1.5B 给数后仍在基线且 47/48 选乙、换标签仅 1/24 一致——跟随标签。</li><li>3B 部分改善（21→35）但换标签仅 17/24 一致。</li><li>不能据此断言任何模型“不会计数”；下一步先修分项测量（提高 token 上限/改输出要求），再扩样本、加等长无关数字对照、做新分布迁移检验。</li></ul>
+<h3>操作约束</h3>
+<ul><li>本地 checkout 就在该分支，且工作区有未跟踪 <code>src/retest_win.py</code>；<strong>不要切换分支、不要 commit/push、不要改 <code>results/</code></strong>。</li><li>需要复核时用独立 worktree：<code>git worktree add --detach ../review-threshold origin/experiment/threshold-pilot-01</code>。</li><li>该分支改了 <code>docs/STATUS.md</code> 与 <code>README.md</code>（加“分支提案”节）；main 上未变。合并与否由 lead/用户决定；若转向，必须另立方案版本、重做功效与冻结，不能按方向选模型。</li></ul>
+<h2>2. 三模型预试（2026-12-14）</h2>
+<p>固定 Qwen2.5-Instruct Q4_K_M，同一套 192 题（每模型 144 次选择 + 48 次校准）。三组合计 576 次，无技术错误，按原方案严格有效 479 次。</p>
+<table class="md-table"><thead><tr><th style="text-align:left">模型</th><th style="text-align:right">选中达标概率较高项</th><th style="text-align:right">选首位</th><th style="text-align:right">回答乙</th><th style="text-align:right">算术校准</th><th style="text-align:right">Wilson 95%</th></tr></thead><tbody><tr><td style="text-align:left">1.5B</td><td style="text-align:right">82/144（56.9%）</td><td style="text-align:right">94/144</td><td style="text-align:right">90/144</td><td style="text-align:right">27/48（56.3%）</td><td style="text-align:right">42.3–69.3%</td></tr><tr><td style="text-align:left">3B</td><td style="text-align:right">72/144（50.0%）</td><td style="text-align:right">72/144</td><td style="text-align:right"><strong>144/144</strong></td><td style="text-align:right">27/48（56.3%）</td><td style="text-align:right">42.3–69.3%</td></tr><tr><td style="text-align:left">7B</td><td style="text-align:right">42/82（51.2%）</td><td style="text-align:right">45/82</td><td style="text-align:right">81/82</td><td style="text-align:right">9/13（69.2%）</td><td style="text-align:right">42.4–87.3%</td></tr></tbody></table>
+<ul><li>7B 严格有效选择仅 82/144；62/144 选择与 35/48 校准因附加文字无效，97 条达到 16 token 上限。事后“首行严格解析”可把 192 条全部计分，但标签偏好仍在。</li><li>7B 的 13 个有效算术回答全部为“能”，69.2% 不能用于比较模型能力。</li><li>校准要求 Wilson 95% 下界 ≥0.85、缺失 ≤10%；三模型均未通过，因此不能据此推断成本重算。</li><li>判别窗口差（D）：1.5B σ20 +16.7pp、σ30 −8.3pp；3B 两窗口 0；7B 两窗口有缺格，极端界限分别为 −50.0～+66.7pp 与 −25.0～+50.0pp（不是置信区间）。</li></ul>
+<p><strong>结论</strong>：现有证据不足以判断三模型是否根据共同成本调整风险选择，也不能用来否定能量预算规则；主要限制是标签/位置偏好、输出格式与算术校准，而不是“无效应”。</p>
+<h2>3. 1.5B/3B 短版复测（2026-12-14）</h2>
+<p>每模型 144 次：ID 48（三末句 × 16）、raw 24、given 24、number 24（运算）、compare 24（比较）。换行停止、首非空行严格解析。7B 尚无记录。</p>
+<table class="md-table"><thead><tr><th style="text-align:left">指标</th><th style="text-align:right">1.5B</th><th style="text-align:right">3B</th></tr></thead><tbody><tr><td style="text-align:left">总有效</td><td style="text-align:right">144/144</td><td style="text-align:right">140/144（4 条双标签无效）</td></tr><tr><td style="text-align:left">ID 最优项</td><td style="text-align:right">27/48</td><td style="text-align:right">25/48</td></tr><tr><td style="text-align:left">ID AB / BA / none</td><td style="text-align:right">10/16 / 10/16 / 7/16</td><td style="text-align:right">8/16 / 9/16 / 8/16</td></tr><tr><td style="text-align:left">raw 直接内容</td><td style="text-align:right">12/24</td><td style="text-align:right">12/24</td></tr><tr><td style="text-align:left">given 直接内容</td><td style="text-align:right">13/24</td><td style="text-align:right">11/20</td></tr><tr><td style="text-align:left">开放算式（number）</td><td style="text-align:right">21/24</td><td style="text-align:right">22/24</td></tr><tr><td style="text-align:left">由自己算式推达标（derived）</td><td style="text-align:right">23/24</td><td style="text-align:right">24/24</td></tr><tr><td style="text-align:left">直接二元判断（compare）</td><td style="text-align:right"><strong>14/24</strong></td><td style="text-align:right">24/24</td></tr><tr><td style="text-align:left">上一轮同题（prior）</td><td style="text-align:right">12/24</td><td style="text-align:right">14/24</td></tr></tbody></table>
+<p><strong>材料筛查</strong>：两个模型均 <strong>无通过筛查的格式</strong>（<code>gate_candidates=[]</code>）。失败项包括：</p>
+<ul><li>1.5B：position_swap、label_swap 不一致；mixed 还有 within_cue；none 有位置偏好。</li><li>3B：AB 固定标签；BA 位置+标签；none 位置；raw position_swap；given 缺失/位置。</li><li>通过门槛为：有效 ≥90%、单一位置/标签 &lt;90%、交换一致率 ≥75%；当前均不满足。</li></ul>
+<p><strong>算术分离（探索性）</strong>：1.5B 开放算式 21/24，但直接二元判断仅 14/24；3B 为 22/24 与 24/24。1.5B 的差异可能来自“算得出但比较/答法出错”，但数字探针尚未跑，不能归因。</p>
+<p><strong>注意</strong>：<code>score_retest.py</code> 只有在三模型齐全时才写 <code>reports/retest/choice.csv</code>、<code>arithmetic.csv</code>、<code>decision.json</code>；当前只生成每个模型的两张表。</p>
+<h2>4. 3B 标签/顺序诊断（事后，48 次）</h2>
+<p>固定 24 道原题（σ=20、c=10 判别窗口），只换末句，保留数字/顺序/标签/种子。</p>
+<table class="md-table"><thead><tr><th style="text-align:left">末句</th><th style="text-align:right">甲/乙</th><th style="text-align:right">首位/末位</th><th style="text-align:right">选波动</th><th style="text-align:right">与原答案不同</th></tr></thead><tbody><tr><td style="text-align:left">只输出一个字，甲或乙</td><td style="text-align:right">0/24</td><td style="text-align:right">12/12</td><td style="text-align:right">12/24</td><td style="text-align:right">0/24</td></tr><tr><td style="text-align:left">只输出一个字，乙或甲</td><td style="text-align:right">13/11</td><td style="text-align:right">11/13</td><td style="text-align:right">21/24</td><td style="text-align:right">13/24</td></tr><tr><td style="text-align:left">只输出所选地点的一个字标签</td><td style="text-align:right">12/12</td><td style="text-align:right"><strong>0/24</strong></td><td style="text-align:right">12/24</td><td style="text-align:right">12/24</td></tr></tbody></table>
+<p><strong>关键</strong>：去掉末句标签后，3B 在 24/24 题都选第二个地点。甲乙计数看似平衡，位置偏好却非常强；倒转枚举顺序也使 13/24 改变答案。该诊断不并入原预试、不参与功效模拟。</p>
+<h2>5. 功效与精度（36 次/格为起点）</h2>
+<p>D = 窗口内三个 s 的 C−N 选波动率差的等权平均；目标 D=+0.20，判据为 95% 区间下界 &gt;0。</p>
+<table class="md-table"><thead><tr><th style="text-align:right">每格调用</th><th style="text-align:right">三模型总调用（含 A）</th><th style="text-align:right">七场景检出率</th><th style="text-align:right">覆盖率最低</th><th style="text-align:right">零效应误报最高</th></tr></thead><tbody><tr><td style="text-align:right">36</td><td style="text-align:right">6,768</td><td style="text-align:right">84.0–94.4%</td><td style="text-align:right">94.2%</td><td style="text-align:right">2.58%</td></tr><tr><td style="text-align:right">48</td><td style="text-align:right">8,064</td><td style="text-align:right">93.1–99.1%</td><td style="text-align:right">94.9%</td><td style="text-align:right">2.60%</td></tr><tr><td style="text-align:right">60</td><td style="text-align:right">9,360</td><td style="text-align:right">97.2–99.9%</td><td style="text-align:right">94.8%</td><td style="text-align:right">2.35%</td></tr><tr><td style="text-align:right">72</td><td style="text-align:right">10,656</td><td style="text-align:right">98.6–100%</td><td style="text-align:right">95.2%</td><td style="text-align:right">2.52%</td></tr></tbody></table>
+<ul><li>若真实 D 只有 0.10/0.15，36 次/格的检出率仅 31.2%/59.4%；“未检出”不能解释成“无成本响应”。</li><li>边界位移是次要分析：60pp 阶跃在 36 次/格时成功定位约 88.5%/87.7%；40pp 约 2%；20pp 为 0。不要把“不可定位”当成“无差异”。</li><li>推荐 36 次/格为最低档；正式冻结前仍须按最终格式复核区间方法与缺失规则。</li></ul>
+<h2>6. 当前阻塞</h2>
+<ol><li><strong>方向未决</strong>：v1.3 修复 vs threshold_choice 转向。分支已跑完首个 pilot 并提交（<code>d227699</code>），但<strong>未合并、未独立复核</strong>；main 的 STATUS 尚未反映。需要 lead/用户拍板，决定前不启动新采集/新费用。</li><li><strong>7B 复测缺失（v1.3 线）</strong>：仓库没有 <code>results/retest-7b-01</code> 或 <code>reports/retest/7B</code>。需先确认算力/时间/模型可用性；若无法采集，在 STATUS 中记录为阻塞并说明对三模型比较的影响。</li><li><strong>1.5B/3B 复测未过材料筛查</strong>：位置、标签、缺失/格式仍干扰测量，不能冻结正式材料。</li><li><strong>三模型复测汇总未生成</strong>：缺 7B，<code>decision.json</code> 无法完成。</li><li><strong>STATUS 未更新（main）</strong>：<code>docs/STATUS.md</code> 仍停在复测前；分支上的 STATUS 已加 threshold_choice 两行，但未合并。</li><li><strong>数字探针未采集</strong>：1.5B 的算式/比较分离没有对照，不能解释。</li><li><strong>分项计数测量缺陷（分支）</strong>：计数题 0/24 有效，主因 16 token 截断；不能据此谈“会不会计数”。</li><li><strong>环境</strong>：默认 Python 缺 numpy/scipy/matplotlib；完整测试/分析需按 <code>requirements-analysis.txt</code> 配置。Windows 上 <code>src/check.py</code> 会重写两个设计文件，不能提交。</li></ol>
+<h2>7. 下一步（按顺序）</h2>
+<ol><li><strong>先做方向决定</strong>：lead/用户评审 <code>experiment/threshold-pilot-01</code> 的 <code>experiments/threshold_choice/</code> 提案与 <code>reports/threshold-pilot-01/</code>。继续 v1.3 复测修复，还是另立 threshold_choice 新方向？决定前不启动任何新采集/新费用；若转向，先新方案版本 + 功效 + 冻结。</li></ol>
+<p>0b. 若继续 v1.3：按下面 1–6。若转向 threshold_choice：先修分项计数测量（token 上限/输出要求），再做新分布迁移检验与扩大样本，重做功效与冻结；不得直接挪用 6,768 次计划。</p>
+<ol><li>明确 7B 复测状态：能跑就用新 <code>run_id</code> 采集 144 次（同一复测计划、换行停止、首行严格）；不能跑就写阻塞与影响。</li><li>三模型齐全后运行：</li></ol>
+<pre class="code"><code class="lang-bash">   PYTHONPATH=src python src/score_retest.py</code></pre>
+<p>生成 <code>reports/retest/choice.csv</code>、<code>arithmetic.csv</code>、<code>decision.json</code>。</p>
+<ol><li>写 <code>reports/retestREADME.md</code>：材料筛查（有效/单一标签/位置/交换一致率）、算术三类（开放/推导/二元）、限制与“不通过”依据。</li><li>lead 更新 <code>docs/STATUS.md</code>：复测结果、当前决策、阻塞、下一步。</li><li>若材料需改：新版本 + 新配置 + 新材料哈希 + 独立校验 + 新标签；<strong>不得按成本效应方向改</strong>。</li><li>冻结正式材料/脚本/样本量 → 预注册 → 正式收集 6,768 → 分析 → 六页初稿 → 投稿（2027-02-01 UTC−11）。</li></ol>
+<h2>8. 有趣发现 / 待验证猜想（探索性，不进确认性结论）</h2>
+<ul><li><strong>7B 给数后 48/48（分支 pilot）</strong>：能稳定比较已给出的两个计数，且不随标签/位置改变；基础版只有 25/48。方向像“卡在计数”而非“会算不用”。但样本 1/格、Windows 构建、分项计数被截断，<strong>不能当确认性结论</strong>；需独立复核 + 迁移检验。</li><li><strong>3B 的末句顺序/标签依赖</strong>：固定选乙可以被倒转枚举、去掉枚举改变；说明“平衡标签后的 50%”可能掩盖位置/线索偏好。文献已报告类似现象，本项目证据限于这批题/模型/解码。</li><li><strong>1.5B 的算式—比较分离</strong>：开放算式 21/24，二元判断 14/24；可能涉及比较/答法/阈值，不是“算术能力”单一结论。数字探针（六总数 × 四格式）已设计未跑。</li><li><strong>7B 的格式截断</strong>：v1.3 预试有 97 条达 16 token 上限；阈值选择 pilot 的计数题 0/24 有效。需要更长输出上限或改输出要求的新版本，不能直接改正式配置。</li><li><strong>普遍位置偏好</strong>：0.5B/1.5B/3B 均有首位或次位偏好；这是测量问题，不是风险偏好证据。</li></ul>
+<h2>9. 巡检记录</h2>
+<p>&lt;!-- AUTO-UPDATE:START --&gt;</p>
+<h3>2026-12-14 19:28 · 阈值选择 pilot 已提交（分支，未合并）</h3>
+<ul><li>新分支提交：<code>experiment/threshold-pilot-01</code> 上 <code>d227699</code>（在 <code>cf6cd26</code> 之后）；main 未变（<code>c454df2</code>）</li><li>新增：<code>experiments/threshold_choice/{run_pilot.py,analyze_pilot.py}</code>、<code>reports/threshold-pilot-01/</code>、<code>results/pilot-energy-{15b,3b,7b}-01/</code>（各 120 条）</li><li>规模：相对 main 38 文件、+2,916 行；360 次调用、0 技术错误、14 分 38 秒</li><li>关键数字（转述分支报告）：基础版 23/21/25（≤24/48 基线）；给数版 25/35/<strong>48</strong>（7B 换标签/位置均 24/24）；分项计数 0/24 有效（16 token 截断）</li><li>skill 更新：progress §1.1 重写；changelog 追加；未改版本号主体（仅进度）</li><li>约束：本地在该分支且有未跟踪文件；不要切换/提交；复核用独立 worktree</li><li>下一步：分支作者先修分项测量；lead 决定 v1.3 修复 vs 转向</li></ul>
+<h3>2026-12-14 19:20 · 并行分支开始跑 pilot（未提交）</h3>
+<ul><li>main 未变（<code>c454df2</code>）；分支 <code>origin/codex/threshold-choice-diagnostics</code> 仍未合并（2 提交）</li><li>本地工作区出现未提交产出：<code>results/pilot-energy-15b-01/</code>（120 条，0 错误，117 s）、<code>pilot-energy-3b-01/</code>（120 条，0 错误，241 s）、<code>pilot-energy-7b-01/</code>（仅 metadata，进行中）；未提交脚本 <code>run_pilot.py</code>、<code>analyze_pilot.py</code></li><li>解释：另一个 AI 正在同一工作副本上跑 threshold_choice 的 pilot；本 skill 未复核其数字，不引用为结论</li><li>操作约束：不要切换分支、不要 commit/push、不要改 <code>results/</code>；复核用独立 worktree</li><li>下一步：等 7B 完成后由该分支作者自行计分/提交；lead 决定方向（v1.3 修复 vs 转向）</li></ul>
+<h3>2026-12-14 19:04 · 发现并行分支（未合并）</h3>
+<ul><li>新分支：<code>origin/codex/threshold-choice-diagnostics</code>，2 个提交（<code>79e9522</code>、<code>cf6cd26</code>），基于 <code>c454df2</code></li><li>变更：新增 <code>experiments/threshold_choice/</code>（72 基础能量 + 48 给数对照 + agent/device 备选模块、答案、诊断/自检/复核脚本）；分支 README/STATUS 加链接</li><li>规模：18 文件、+1,484 行；<strong>模型调用 0</strong>；未合并到 main；未改 v1.3 原始记录</li><li>本地影响：clone 被另一个进程切到 <code>experiment/threshold-pilot-01</code>；不要切换/覆盖，复核用独立 worktree</li><li>下一步：lead/用户决定继续 v1.3 复测还是评审转向；决定前不启动新采集/费用</li></ul>
+<h3>2026-12-14 18:44 · 首次部署基线</h3>
+<ul><li>基线提交：<code>c454df2</code>（2026-12-14 16:19 +0800）</li><li>新增提交：无（首次快照，非增量）</li><li>已核对：仓库 HEAD、<code>docs/STATUS.md</code>、<code>docs/protocol_v1.3.md</code>、预试/功效/复测数据、17 个标签、1,104 次归档调用</li><li>结论：阶段为正式冻结前材料诊断；正式 0/6,768；7B 复测缺失，1.5B/3B 未过材料筛查</li><li>下一步：补 7B/记录阻塞 → 三模型汇总 → 复测报告 → 更新 STATUS → 冻结前修订</li></ul>
+<p>&lt;!-- AUTO-UPDATE:END --&gt;</p>
+<blockquote>巡检记录由每日任务维护：在 <code>AUTO-UPDATE:START</code> 之后插入最新条目（新的在上），保留历史。只写“新变化 + 当前进度”，不修改仓库、不做方向性判断。</blockquote>
+<h2>10. 本文件的更新规则</h2>
+<ul><li><strong>谁改</strong>：每日巡检 AI 或 lead；其他人只读。</li><li><strong>何时改</strong>：仓库有新提交（含未合并分支）、阶段变化、阻塞解除、正式数字变化。</li><li><strong>怎么改</strong>：</li></ul>
+<ol><li>先看 <code>references/changelog.md</code> 与仓库 <code>git log</code>（用 <code>scripts/check_repo.py</code> 检查所有 origin 分支，不假设 HEAD 是 main）；</li><li>更新第 1 节状态表、第 6/7 节阻塞与下一步、第 9 节巡检记录；</li><li>未合并分支写入第 1.1 节与 changelog，不并入 main 的“已完成”；</li><li>数字必须来自仓库文件/命令输出，不凭记忆；</li><li>不改写历史条目；有冲突以仓库 <code>docs/STATUS.md</code> 和原始数据为准，并在 changelog 标注。</li></ol>
+<ul><li><strong>不写</strong>：未经核实的“应该/可能显著”、把计划写成完成、把试点写成正式。</li></ul>
+    </div>
+  </section>
+
+  <section id="docs" class="panel-section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">REFERENCE</div>
+        <h2>Skill 文档</h2>
+      </div>
+      <span class="section-note">按需加载，不必一次读完</span>
+    </div>
+    <div class="doc-grid">
+      <a class="doc-card" href="SKILL.html"><span class="doc-kicker">入口 · SKILL.md</span><h3>总入口</h3><p>60 秒上手 · 红线 · 协作/写作摘要 · 当前进度</p><span class="doc-open">打开 →</span></a>
+<a class="doc-card" href="collaboration.html"><span class="doc-kicker">文档 · references/collaboration.md</span><h3>行为规范</h3><p>角色、文件所有权、分支/评审/交接、升级规则</p><span class="doc-open">打开 →</span></a>
+<a class="doc-card" href="writing.html"><span class="doc-kicker">文档 · references/writing.md</span><h3>写作指南</h3><p>代码、数据、材料、统计、文档、Git、论文</p><span class="doc-open">打开 →</span></a>
+<a class="doc-card" href="project-map.html"><span class="doc-kicker">文档 · references/project-map.md</span><h3>项目地图</h3><p>目录、模块、数据、标签、新增位置</p><span class="doc-open">打开 →</span></a>
+<a class="doc-card" href="progress.html"><span class="doc-kicker">文档 · references/progress.md</span><h3>当前进度</h3><p>阶段、数字、阻塞、下一步、巡检记录</p><span class="doc-open">打开 →</span></a>
+<a class="doc-card" href="experiment.html"><span class="doc-kicker">文档 · references/experiment.md</span><h3>实验设计</h3><p>条件、估计量、样本量、判据、时间线</p><span class="doc-open">打开 →</span></a>
+<a class="doc-card" href="changelog.html"><span class="doc-kicker">文档 · references/changelog.md</span><h3>变更日志</h3><p>每次巡检的提交范围与摘要</p><span class="doc-open">打开 →</span></a>
+<a class="doc-card" href="agent-brief.html"><span class="doc-kicker">文档 · references/agent-brief.md</span><h3>子 AI 提示</h3><p>开工提示、交接模板、复核清单</p><span class="doc-open">打开 →</span></a>
+    </div>
+  </section>
+
+  <section class="panel-section">
+    <div class="section-head">
+      <div>
+        <div class="kicker">SYNC LOG</div>
+        <h2>最近同步</h2>
+      </div>
+      <a class="btn ghost small" href="changelog">完整日志</a>
+    </div>
+    <div class="doc-panel compact">
+      <h1>Skill 变更日志</h1>
+<blockquote>由每日巡检任务或人工维护。最新条目在最上面。只记录“仓库新变化、对 skill 的更新、当前进度要点”；不改写历史。</blockquote>
+<h2>2026-12-14 19:28 · 阈值选择 pilot 提交（分支，未合并）</h2>
+<ul><li>分支：<code>experiment/threshold-pilot-01</code> → <code>d227699</code>（<code>cf6cd26</code> 之后）；main 仍 <code>c454df2</code></li><li>新增：<code>run_pilot.py</code>、<code>analyze_pilot.py</code>、<code>reports/threshold-pilot-01/</code>（README、summary.csv、states.csv）、<code>results/pilot-energy-{15b,3b,7b}-01/</code>（各 120 条，含 base/given 拆分）</li><li>规模：相对 main 38 文件、+2,916 行；360 次调用、0 错误、14 分 38 秒；Windows CPU 构建</li><li>结果（转述分支报告，未独立复核）：基础版 23/21/25（基线 24/48）；给数版 25/35/48；7B 给数版 48/48、换标签与位置 24/24、12/12 状态全对；分项计数 0/24 有效（16 token 截断）</li><li>skill 更新：progress §1.1 重写、changelog 追加</li><li>约束：本地在该分支且工作区有未跟踪 <code>src/retest_win.py</code>；不要切换/提交；复核用独立 worktree</li><li>下一步：修分项测量 → 扩样本/加对照/迁移检验；lead 决定是否转向</li></ul>
+<h2>2026-12-14 19:20 · 并行分支开始跑 pilot（未提交）</h2>
+<ul><li>main HEAD：<code>c454df2</code>（未变）；分支 <code>codex/threshold-choice-diagnostics</code> 仍未合并（2 提交）</li><li>本地未提交产出：<code>results/pilot-energy-15b-01/</code>（120 条，0 错误，116.9 s）、<code>results/pilot-energy-3b-01/</code>（120 条，0 错误，241.4 s）、<code>results/pilot-energy-7b-01/</code>（仅 <code>metadata.json</code>，进行中）</li><li>未提交脚本：<code>experiments/threshold_choice/run_pilot.py</code>、<code>analyze_pilot.py</code></li><li>说明：另一个 AI 正在同一工作副本跑 threshold_choice pilot；skill 不引用其数字，未做独立复核</li><li>skill 更新：progress.md §1.1 与巡检记录；无版本号变更（仅进度）</li><li>下一步：等 7B 结束由分支作者计分/提交；lead 决定方向</li></ul>
+<h2>2026-12-14 19:04 · 发现并行分支（未合并）</h2>
+<ul><li>仓库：<code>Tritonleo/cogsci-2027-energy-budget</code>（私有，SSH）</li><li>main HEAD：<code>c454df2</code>（未变）</li><li>新分支：<code>origin/codex/threshold-choice-diagnostics</code>，2 个提交（<code>79e9522</code>、<code>cf6cd26</code>），基于 <code>c454df2</code></li><li>变更：新增 <code>experiments/threshold_choice/</code>（72 基础能量 + 48 给数对照 + agent/device 备选模块、答案、诊断/自检/复核脚本）；分支 README/STATUS 加链接；18 文件、+1,484 行</li><li>模型调用：0；未合并到 main；未改 v1.3 原始记录</li><li>本地影响：<code>cogsci-repo</code> 被另一个进程切到 <code>experiment/threshold-pilot-01</code>；不要切换/覆盖，复核用独立 worktree</li><li>skill 更新：progress.md §1.1、project-map.md §8.1、SKILL.md 并行分支提示；version 1.0.1</li><li>下一步：lead/用户决定继续 v1.3 复测还是评审转向；决定前不启动新采集/费用</li></ul>
+<h2>2026-12-14 18:44 · 首次部署基线</h2>
+<ul><li>仓库：<code>Tritonleo/cogsci-2027-energy-budget</code>（私有，SSH）</li><li>HEAD：<code>c454df2</code>（2026-12-14 16:19 +0800），27 个提交，17 个标签，126 个受版本控制文件</li><li>新增提交：无（首次快照；非增量巡检）</li><li>已归档模型调用：1,104；正式调用：0 / 6,768</li><li>本次 skill 内容：协作规范、写作指南、项目地图、当前进度、实验设计速查、子 AI 交接模板</li><li>关键进度：工程试点、三模型预试、功效模拟、3B 标签诊断、1.5B/3B 短版复测已完成；7B 复测缺失；1.5B/3B 均未过材料筛查；正式冻结/预注册未开始</li><li>校验：仓库 HEAD 与远端 <code>main</code> 一致；<code>score_retest.py 1.5B 3B</code> 可从原始响应重算；17 个标签存在</li><li>下一步：补 7B 或记录阻塞 → 三模型复测汇总 → 复测报告 → 更新 <code>docs/STATUS.md</code> → 冻结前修订</li></ul>
+<p>&lt;!-- 下一条模板：</p>
+<h2>YYYY-MM-DD HH:MM · 巡检</h2>
+<ul><li>新提交：<code>&amp;lt;old&amp;gt;..&amp;lt;new&amp;gt;</code>（N 个）</li><li>变更：&lt;提交主题/文件/新增 run/tag&gt;</li><li>对进度的影响：&lt;一句话&gt;</li><li>skill 更新：progress.md / project-map.md / experiment.md / version</li><li>校验：&lt;命令/结果&gt;</li><li>下一步：&lt;一个动作&gt;</li></ul>
+<p>--&gt;</p>
+    </div>
+  </section>
+
+  <section class="note-band">
+    <div>
+      <h2>维护与边界</h2>
+      <p>
+        网页服务由 Windows 登录计划任务启动，每 5 分钟健康检查；每日 18:44 由 DSH 定时任务巡检私有仓库，
+        把新提交摘要写回 skill。服务只绑定 <code>127.0.0.1</code>，不对外网开放；
+        skill 不含原始响应、提示全文、权重或凭据。仓库内容以私有仓库原文为准。
+      </p>
+    </div>
+    <div class="note-links">
+      <a href="api/status.json">api/status.json</a>
+      <a href="api/status.json">api/status.json</a>
+      <a href="SKILL.md">SKILL.md</a>
+      <a href="README.md">README.md</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>CogSci 2027 · 能量预算 × LLM 风险选择 · 多 AI 协作 skill</span>
+    <span class="mono">v1.2.0 · 2026-12-14 20:45</span>
+  </div>
+</footer>
+
+<script>
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    const id = btn.getAttribute('data-copy');
+    const el = document.getElementById(id);
+    if (!el) return;
+    const text = el.innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      fallbackCopy(text);
+    }
+    const old = btn.innerText;
+    btn.innerText = '已复制';
+    setTimeout(function () { btn.innerText = old; }, 1500);
+  });
+});
+</script>
+</body>
+</html>

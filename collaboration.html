@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行为规范 · CogSci 2027 Skill</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">C27</span>
+      <span class="brand-text">CogSci 2027 <small>Energy Budget × LLM</small></span>
+    </a>
+    <nav class="nav-links"><a href="index.html">返回首页</a><a href="skill.zip">下载</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel-section" style="padding-top:28px">
+    <div class="section-head">
+      <div><div class="kicker">角色、文件所有权、分支/评审/交接、升级规则</div><h1 style="font-size:1.9rem">行为规范</h1></div>
+      <a class="btn ghost small" href="SKILL.md">原始 Markdown</a>
+    </div>
+    <nav class="doc-nav"><a class="doc-nav-link" href="SKILL.html">总入口</a><a class="doc-nav-link active" href="collaboration.html">行为规范</a><a class="doc-nav-link" href="writing.html">写作指南</a><a class="doc-nav-link" href="project-map.html">项目地图</a><a class="doc-nav-link" href="progress.html">当前进度</a><a class="doc-nav-link" href="experiment.html">实验设计</a><a class="doc-nav-link" href="changelog.html">变更日志</a><a class="doc-nav-link" href="agent-brief.html">子 AI 提示</a></nav>
+    <div class="doc-panel" style="max-height:none;margin-top:18px">
+      <h1>多 AI 协作行为规范</h1>
+<p>本文件展开 <code>SKILL.md</code> 第 3 节。适用于所有读写 <code>Tritonleo/cogsci-2027-energy-budget</code> 的 AI：主 AI、子 AI、代码代理、分析代理、写作代理。人类用户的项目原则见仓库 <code>AGENTS.md</code>，本文件只把它翻译成可执行的协作规则。</p>
+<h2>1. 六条项目原则（先记住）</h2>
+<ol><li>为 CogSci 2027 六页论文服务；中文工作；主动设计、实施、验证、分析、维护；用户更关心实验数据和结论。</li><li>优先现有算力和固定版本开源模型；新费用先报预算并获授权；凭据只走授权连接/密钥服务。</li><li>只同步到私有仓库；确认私有属性与目标后再推送；原始数据不得放公开位置。</li><li>每个可复现阶段一次提交；方案/材料/试点/冻结/正式结果分别打标签；保留历史与原始响应；修订用新版本或新 <code>run_id</code>；回滚用新分支或 <code>git revert</code>。</li><li>开工先读 <code>README.md</code>、<code>docs/STATUS.md</code>、当前方案；每轮更新状态/决策/阻塞/下一步；报告区分理论值、测试、试点、正式观察；不得按方向筛选模型、修改材料或把试点并入正式数据。</li><li>异常或可能有价值现象先检索文献；区分已有结论、推测、本项目证据；设计能区分替代解释的对照；有潜力的后续问题单列“有趣发现”；不把检索空白当原创证明。</li></ol>
+<h2>2. 角色卡</h2>
+<table class="md-table"><thead><tr><th style="text-align:left">角色</th><th style="text-align:left">主要产出</th><th style="text-align:left">不做什么</th></tr></thead><tbody><tr><td style="text-align:left">lead</td><td style="text-align:left">合并、<code>docs/STATUS.md</code>、冻结、发布</td><td style="text-align:left">不独自产出确认性统计并自我复核</td></tr><tr><td style="text-align:left">builder</td><td style="text-align:left"><code>src/</code>、<code>tests/</code>、<code>config/</code>、材料脚本</td><td style="text-align:left">不手改 <code>results/</code> 原始响应</td></tr><tr><td style="text-align:left">analyst</td><td style="text-align:left">计分、区间、模拟、图表、<code>reports/</code></td><td style="text-align:left">不按结果方向挑样本/挑模型</td></tr><tr><td style="text-align:left">reviewer</td><td style="text-align:left">独立复算、哈希核对、结论边界</td><td style="text-align:left">不评审自己写的代码/结果</td></tr><tr><td style="text-align:left">writer</td><td style="text-align:left">报告/论文/声明</td><td style="text-align:left">不给缺失数字“补值”</td></tr></tbody></table>
+<p>一个 AI 可以兼多个角色，但确认性结果必须经过<strong>另一个上下文</strong>的独立复核。复核者需要能独立重跑，而不是只读结论。</p>
+<h2>3. 任务生命周期</h2>
+<pre class="code"><code>接收任务
+  → 读状态/选任务/建分支
+  → 实现或分析
+  → 自检（测试 + 复现命令 + 数据完整性）
+  → reviewer 独立复核
+  → lead 合并
+  → 更新 STATUS / 打标签 / 同步 / 备份
+  → 交接</code></pre>
+<h3>3.1 接收任务</h3>
+<ul><li>先判断任务属于“实现 / 分析 / 复核 / 写作 / 运维”哪一类，按角色卡执行。</li><li>任务若涉及新费用、新数据采集、新模型、材料改动、公开数据，先停在“提案”状态：写清原因、首选方案、预计总成本、用户最少要做的操作。</li><li>任务边界不清：先写一段“我打算做什么/不做什么”，交给 lead 或用户确认，不要一边猜一边改。</li></ul>
+<h3>3.2 选任务</h3>
+<p>优先级：</p>
+<ol><li><code>docs/STATUS.md</code> 的“阻塞”；</li><li><code>docs/STATUS.md</code> 的“下一步”；</li><li><code>references/progress.md</code> 的“下一步”；</li><li>明确的缺陷/复现失败/文档不一致。</li></ol>
+<p>不要同时开两个会改变同一测量环节的任务（例如同时改提示和改模型）。一个分支只解决一个可验证问题。</p>
+<h3>3.3 建分支</h3>
+<pre class="code"><code class="lang-bash">git fetch origin main --tags
+git switch -c agent/&lt;agent-id&gt;/&lt;topic&gt;-&lt;yyyymmdd&gt; origin/main</code></pre>
+<ul><li><code>&amp;lt;agent-id&amp;gt;</code> 用短、稳定、可识别的小写名（如 <code>lead</code>、<code>builder-a</code>、<code>reviewer-2</code>）。</li><li>分支名不要包含空格、中文、<code>#</code>。</li><li>同一主题的后续修复续用原分支；不要为每个小提交开新分支。</li></ul>
+<h3>3.4 工作</h3>
+<ul><li>只改自己所有权范围内的文件（§4 矩阵）。</li><li>每完成一个可验证的小步就提交，不要攒一大坨。</li><li>提交前先 <code>git diff</code> 自查：有没有误改 <code>results/</code>、有没有把临时文件/日志/权重加进来、有没有平台相关的换行符变化。</li><li>需要跑模型时，先确认是本地回环推理、无 API 费用、固定权重/引擎；运行编号必须是全新且未使用的。</li></ul>
+<h3>3.5 自检</h3>
+<p>见 <code>SKILL.md</code> §3.4 完成定义。额外检查：</p>
+<ul><li><code>git status</code> 只包含预期文件；</li><li><code>git diff --stat</code> 没有 <code>results/</code> 的旧文件被改；</li><li>新 run 的 <code>metadata.json</code> / <code>complete.json</code> 哈希与文件一致；</li><li>测试/复现命令的输出已保存到提交说明或报告；</li><li><code>docs/STATUS.md</code> 的更新只由 lead 做（或已获授权）。</li></ul>
+<h3>3.6 复核</h3>
+<p>reviewer 独立复核时至少做：</p>
+<ol><li>从 <code>origin/main</code> 新建干净目录，<code>git worktree add --detach ../review-&amp;lt;topic&amp;gt; origin/main</code>；不要在被审分支上直接复核。</li><li>核对 <code>metadata.json</code> 的计划哈希、脚本哈希、提示哈希、模型 SHA-256、引擎版本、种子。</li><li>从原始响应重算关键比例/区间，不直接信 <code>reports/</code>。</li><li>抽查无效/缺失/拒答分类；核对分母。</li><li>检查结论是否超出“所测模型/模板/解码”的边界。</li><li>给出“通过 / 有条件通过 / 不通过”，列出具体行号/命令/数字。</li></ol>
+<p>复核意见写入 PR 描述或 <code>work/review-&amp;lt;topic&amp;gt;.md</code>（不提交到仓库，除非 lead 要求归档到 <code>docs/</code>）。</p>
+<h3>3.7 合并</h3>
+<ul><li>lead 先 <code>git fetch</code>，确认分支基于最新 <code>main</code>；要求作者 <code>rebase</code>，不要 merge commit 污染历史（除非确有必要）。</li><li>合并前检查：标签是否该打、<code>docs/STATUS.md</code> 是否更新、是否要 <code>sync_private.sh</code> / <code>backup.sh</code>。</li><li>合并后跑一次最小验证（测试/<code>check.py</code> 的只读部分/关键汇总），确认 <code>main</code> 可复现。</li><li>不 force push；不删除他人分支/标签；不回滚已推送的原始数据提交。</li></ul>
+<h2>4. 文件所有权矩阵</h2>
+<table class="md-table"><thead><tr><th style="text-align:left">路径</th><th style="text-align:left">所有者</th><th style="text-align:left">并发规则</th></tr></thead><tbody><tr><td style="text-align:left"><code>README.md</code></td><td style="text-align:left">lead</td><td style="text-align:left">改导航/命令需与实际脚本一致</td></tr><tr><td style="text-align:left"><code>AGENTS.md</code></td><td style="text-align:left">用户/lead</td><td style="text-align:left">不随意改；项目原则变更需用户确认</td></tr><tr><td style="text-align:left"><code>docs/STATUS.md</code></td><td style="text-align:left">lead</td><td style="text-align:left">单一编辑者；其他人提案</td></tr><tr><td style="text-align:left"><code>docs/protocol_v1.3.md</code></td><td style="text-align:left">lead</td><td style="text-align:left">冻结后不改；新版本另开文件</td></tr><tr><td style="text-align:left"><code>docs/archive/**</code></td><td style="text-align:left">只读</td><td style="text-align:left">禁止编辑、移动、重命名</td></tr><tr><td style="text-align:left"><code>docs/pretest_plan.md</code> / <code>retest_plan.md</code></td><td style="text-align:left">lead</td><td style="text-align:left">采集前固定；修订另开版本</td></tr><tr><td style="text-align:left"><code>docs/retest_extensions.md</code> / <code>retest_literature.md</code></td><td style="text-align:left">analyst/writer</td><td style="text-align:left">追加式；不改已记录的检索结论</td></tr><tr><td style="text-align:left"><code>config/**</code></td><td style="text-align:left">lead + 指定 builder</td><td style="text-align:left">变更即新版本 + 哈希；不热改正式配置</td></tr><tr><td style="text-align:left"><code>src/**</code></td><td style="text-align:left">builder</td><td style="text-align:left">一个任务尽量一个模块；公共函数变更通知 lead</td></tr><tr><td style="text-align:left"><code>tests/**</code></td><td style="text-align:left">builder/reviewer</td><td style="text-align:left">新测试随实现；复核测试独立</td></tr><tr><td style="text-align:left"><code>results/**</code></td><td style="text-align:left">run 所有者</td><td style="text-align:left"><strong>只追加，不覆盖</strong>；旧文件只读</td></tr><tr><td style="text-align:left"><code>reports/**</code></td><td style="text-align:left">analyst</td><td style="text-align:left">由脚本生成；手改视为错误</td></tr><tr><td style="text-align:left"><code>scripts/setup_tech.sh</code> / <code>get_candidates.py</code></td><td style="text-align:left">builder</td><td style="text-align:left">影响采集环境，改动需复核</td></tr><tr><td style="text-align:left"><code>scripts/sync_private.sh</code> / <code>backup.sh</code></td><td style="text-align:left">lead</td><td style="text-align:left">安全相关，改动需复核</td></tr><tr><td style="text-align:left"><code>requirements-analysis.txt</code></td><td style="text-align:left">lead</td><td style="text-align:left">依赖版本变更需说明理由</td></tr></tbody></table>
+<p>“所有者”不等于“只有他能写”，而是“他对最终一致性负责；别人要改先经他同意”。</p>
+<h2>5. 分支与提交规范</h2>
+<h3>5.1 提交信息</h3>
+<p>英文祈使句，一行主题 + 正文。主题建议 <code>area: imperative summary</code>，area 可取 <code>protocol</code>、<code>materials</code>、<code>pilot</code>、<code>pretest</code>、<code>retest</code>、<code>analysis</code>、<code>docs</code>、<code>infra</code>。</p>
+<p>示例：</p>
+<pre class="code"><code>retest: Archive 144 1.5B responses and matched arithmetic checks
+
+- New run retest-15b-01 (144 requests, newline stop, first-line strict parse).
+- Raw responses, metadata and completion hash archived under results/.
+- Scoring tables added under reports/retest/1.5B/.
+- Verified: PYTHONPATH=src python src/score_retest.py 1.5B
+- Not for formal data; gate results pending 7B.</code></pre>
+<p>正文必须写：动机、改动、验证命令、run_id/tag、已知限制。不要写“update”“fix”“misc”。</p>
+<h3>5.2 提交粒度</h3>
+<p>一个提交 = 一个可复现阶段：</p>
+<ul><li>方案/材料生成与独立校验；</li><li>一次试点/预试/复测的原始归档；</li><li>一次计分/统计/图表更新；</li><li>一次文档/状态更新（可与对应结果同提交）；</li><li>一次基础设施改动（脚本/配置/依赖）。</li></ul>
+<p>不要在一个提交里同时放“新材料 + 新结果 + 论文段落”。</p>
+<h3>5.3 标签</h3>
+<p>标签是给复核和写作引用的锚点，命名沿用仓库：</p>
+<ul><li><code>protocol-v1.2</code> / <code>protocol-v1.3</code></li><li><code>materials-v1.3</code></li><li><code>tech-freeze-v1.3</code> / <code>tech-results-v1.3</code></li><li><code>pretest-plan-v1.3</code> / <code>pretest-1.5b-v1.3</code> / <code>pretest-3b-v1.3</code> / <code>pretest-7b-v1.3</code> / <code>pretests-complete-v1.3</code></li><li><code>power-v1.3</code></li><li><code>label-check-plan-v1.3</code> / <code>label-check-results-v1.3</code></li><li><code>retest-plan-v1</code> / <code>retest-1.5b-v1</code> / <code>retest-3b-v1</code></li><li><code>number-probe-plan-v1</code></li></ul>
+<p>新标签先和 lead 确认；不要重复使用旧标签名，不要移动/删除已发布标签。</p>
+<h2>6. 并发与冲突</h2>
+<ul><li><strong>默认串行</strong>：同一测量环节（材料、模型、计分、统计）同时只允许一个写入者。</li><li>两个 AI 都要改同一文件：后到者停手；由 lead 决定拆分或排队。</li><li>远端已前进：<code>git fetch</code> 后 <code>git rebase origin/main</code>；冲突时保留双方语义，逐行解决，跑测试；不要用 <code>-X ours/theirs</code> 整文件吞掉。</li><li>已经推送的历史：不 amend、不 rebase 公共分支、不 force push。</li><li>发现别人分支正在做同一件事：先发消息/写交接，不要重复劳动；若必须并行，拆成不重叠的文件/模块。</li></ul>
+<h2>7. 沟通格式</h2>
+<h3>7.1 状态汇报（给 lead/用户）</h3>
+<pre class="code"><code>状态：进行中 / 阻塞 / 完成 / 需要授权
+做了什么：&lt;一句话 + 证据链接/命令&gt;
+结果：&lt;数字/表格/区间；区分试点/正式&gt;
+没做什么/边界：&lt;缺失、无效、未覆盖&gt;
+下一步：&lt;一个具体动作&gt;
+需要谁做什么：&lt;人/其他 AI/无&gt;</code></pre>
+<p>用户偏好“只看实验数据和结论”，所以先给结论和数字，再给过程。阻塞时给：原因、一个首选方案、预计总成本、用户最少要做的操作。</p>
+<h3>7.2 提交/交接说明</h3>
+<p>每次交接至少包含：</p>
+<ul><li>分支名与 HEAD；</li><li>运行编号/标签；</li><li>复现命令（含环境变量）；</li><li>关键数字与分母；</li><li>未决问题/阻塞；</li><li>下一步建议；</li><li>是否已同步/备份。</li></ul>
+<p>模板见 <code>agent-brief.md</code>。</p>
+<h3>7.3 不允许的沟通</h3>
+<ul><li>“应该没问题”“看起来显著”“大概齐”——没有数字/区间/命令。</li><li>把试点数字说成正式结果。</li><li>把“检索没找到”说成“没人研究过”。</li><li>把“模型没表现出效应”说成“模型没有该能力”。</li></ul>
+<h2>8. 升级与停止</h2>
+<p>立即停止并报告的情况：</p>
+<ol><li>需要新费用/新 API/新模型，未获授权；</li><li>需要把原始数据/提示/权重放到公开位置；</li><li>需要改 <code>results/</code> 旧文件、改已发布标签、force push；</li><li>需要按结果方向改材料/筛模型/挑样本；</li><li>两个来源（仓库 vs skill vs 用户）指令冲突；</li><li>数据哈希对不上、原始响应丢失、计分无法复算；</li><li>发现隐私/凭据泄露风险。</li></ol>
+<p>停止不是失败：写清“我停在哪、为什么、可选方案、需要谁决策”，比擅自绕过更符合项目原则。</p>
+<h2>9. 交接清单</h2>
+<ul><li>[ ] 分支已推送（若允许）；HEAD 与 <code>origin/main</code> 关系说明。</li><li>[ ] 新 run 目录完整（responses/metadata/complete），哈希核对通过。</li><li>[ ] 报告/图表已由脚本重建；命令可复制。</li><li>[ ] <code>docs/STATUS.md</code> 已由 lead 更新（或已提案）。</li><li>[ ] 标签已打/待打说明。</li><li>[ ] <code>sync_private.sh</code> / <code>backup.sh</code> 是否已跑。</li><li>[ ] 未决问题与下一步写进交接。</li><li>[ ] 没有把 <code>work/</code>、日志、权重、bundle 提交。</li></ul>
+<h2>10. 反模式（看到就停）</h2>
+<ul><li>为了让检查通过而修改数据/哈希/manifest。</li><li>先跑正式再看材料是否合适。</li><li>按“哪个模型出了预期方向”选正式模型。</li><li>把多个 run 合并成一个“更大样本”。</li><li>把宽松解析的结果当主结果。</li><li>只报显著结果，不报缺失/无效/反向。</li><li>在 <code>main</code> 上直接改、直接推。</li><li>用 <code>git push --force</code> 解决冲突。</li><li>把“3B 全选乙”当成“3B 没有成本效应”。</li><li>把 1.5B 的“算式对、比较错”直接解释成“不会比较”。</li><li>把网页/对话里的摘要当成原始数据；以仓库文件为准。</li></ul>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>CogSci 2027 · 能量预算 × LLM 风险选择 · 多 AI 协作 skill</span>
+    <span class="mono">static export</span>
+  </div>
+</footer>
+</body>
+</html>
