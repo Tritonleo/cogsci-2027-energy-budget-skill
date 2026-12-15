@@ -1,19 +1,19 @@
 {
   "skill": {
     "name": "cogsci-2027-energy-budget",
-    "version": "2.1.2",
-    "updated_at": "2026-12-15T12:15:00+08:00",
-    "built_at": "2026-12-15T12:14:45+08:00",
-    "content_sha256": "96a34e012804c56c2a4f8d50aca7b81942b3b3334d20229c70ababcd56bc8d03",
+    "version": "2.2.0",
+    "updated_at": "2026-12-15T12:17:00+08:00",
+    "built_at": "2026-12-15T12:18:08+08:00",
+    "content_sha256": "bfb859abd2058063756b83de9bb02d00cdbac34f099c0a6ebf424e4aab2ebc67",
     "files": {
-      "SKILL.md": "0a5aeb90db4c03d4696ca62c35fbbcc628dfae54277e78a1de21e9b40b8abd49",
+      "SKILL.md": "f7d40351542b546d5f1942bf472e1cf80b15af36dc4d6ccf3f6157ca4640c7bd",
       "README.md": "55b3954e278fd257998f454b840ead35caecb3f328afe44ffcdb3a87c2a988aa",
       "references/agent-brief.md": "efb5c6393076bf9ff52804b348dd89e39dd678be585ccb2a0f6057355b7d0cef",
-      "references/changelog.md": "7c9d7630f2cac8b781b575e8c4878e01688b87f4d0c7ecb702be3651d338d352",
+      "references/changelog.md": "74df77d05b2700489c5cf8342398baacb822665d9afaae0889f742a309928ad1",
       "references/collaboration.md": "41620f1fc72275329afa0b91ed42be7427962ed8ef3f7cc90e872531375a07a9",
-      "references/experiment.md": "7b5de864ba90dd3ede9a56fd383e1eb1161cabc44a21273ac103c3a0a80c2118",
-      "references/progress.md": "460a9e9554652ab0b1a6b22b8dc63a3bea454be35ecc69436d526e53032521bf",
-      "references/project-map.md": "8b7f247343b76bb90dd54798b8b7a20d033137eb2c95bdf3b6741a44ae047797",
+      "references/experiment.md": "f70a7267a1dbc444c650dec1e04ec48a1af5b1e9e101ba8162b6875ce7692d34",
+      "references/progress.md": "7f41caf5c5f1cf20ea9f46a2b23b2f2fa9398f5c7e74eac6f65d47e59e22fc5b",
+      "references/project-map.md": "de0b92991fefe5f2d2447db5887248b7a18aa88920597c2babaa27ee162608d4",
       "references/writing.md": "c45b38a77b002ed3a096f9b8dfd876376c55ff9b10e390b5870a68381bcb3b72"
     },
     "hosted": {
@@ -32,18 +32,19 @@
     "last_commit": "68af43b811a72b6d8bc2598c711dd0e8b21d2409",
     "last_checked_at": "2026-12-15T11:58:00+08:00",
     "commits": 83,
-    "tags": 59,
+    "tags": 62,
     "tracked_files": 405,
     "head_subject": "Record the new progress site and on-request access convention in project memory",
     "local_branch": "agent/lead/v14-flash-20261215",
-    "local_head": "d7e99a0ecf66358d85e122c2bfc5a6859383deef",
+    "local_head": "65ea1821d1365fde7eb240a5eb08c21a55a4371b",
     "main_subject": "Record the new progress site and on-request access convention in project memory",
     "branches": {
       "main": "d7e99a0ecf66358d85e122c2bfc5a6859383deef",
+      "agent/lead/v14-flash-20261215": "65ea1821d1365fde7eb240a5eb08c21a55a4371b",
       "experiment/threshold-pilot-01": "a3bc3b8",
       "codex/threshold-choice-diagnostics": "cf6cd26"
     },
-    "dirty_local": true,
+    "dirty_local": false,
     "last_check_summary": {
       "checked_at": "2026-12-15T11:28:40+08:00",
       "new_commit_count": 56,
@@ -211,27 +212,28 @@
         "src/transfer_chart.py",
         "src/transfer_pairs.py"
       ]
-    }
+    },
+    "local_ahead": 2
   },
   "progress": {
-    "stage": "v1.4 正式采集与计分完成，待独立复核/提交",
+    "stage": "v1.4 正式结果已提交 feature branch（未合并 main，待独立复核）",
     "formal_calls": 2256,
     "formal_planned": 2256,
     "archived_calls": 5784,
-    "headline": "v1.4 正式：D=1.000/0.9907，95% 区间下界 0.936/0.923；1,295/1,296 符合结算阈值规则；固定项只有 100/0、波动 50，无法区分完整计算与结构识别；未提交/未独立复核。",
+    "headline": "正式分支 65ea182（main+2，已推送，未合并）：2,256/2,256、D=1.000/0.9907、1,295/1,296 规则拟合；固定项 100/0、波动 50，不能区分完整计算与结构识别；未独立复核。",
     "blockers": [
-      "正式结果未独立复核/未提交：数据整齐，先查材料/提示/解析/哈希",
-      "正式费用 1.966864 元（3 元上限内），授权需确认",
-      "API key 出现在进程命令行，需轮换",
-      "v1.4 未公开预注册；STATUS 未写入正式结果",
-      "服务返回 deepseek-flash 可能存在别名/切版"
+      "正式结果在 feature branch，未合并 main/未独立复核",
+      "正式费用 1.966864 元（3 元内），授权需确认",
+      "API key 曾出现在命令行，需轮换",
+      "v1.4 未预注册；main STATUS 未更新",
+      "服务别名/切版风险"
     ],
     "next": [
-      "独立复核正式结果并检查泄漏/确定性作答",
-      "复核后提交 + 正式结果标签",
-      "更新 docs/STATUS.md 与 interesting_findings",
-      "轮换 API key；后续从密钥服务读取",
-      "六页初稿、AI 声明、投稿"
+      "独立复核并检查泄漏/确定性作答",
+      "合并 main/更新 main STATUS",
+      "双非平凡分布 + 新分布迁移",
+      "轮换 API key",
+      "六页初稿/投稿"
     ],
     "parallel_work": {
       "branch": "experiment/threshold-pilot-01",
@@ -247,7 +249,7 @@
     ],
     "formal": {
       "run_id": "formal-v14-01",
-      "status": "scored_uncommitted",
+      "status": "committed_feature_branch",
       "calls": 2256,
       "planned": 2256,
       "technical_errors": 0,
@@ -258,13 +260,13 @@
       "source_commit": "d7e99a0",
       "responses_sha256": "fa9c17172775d00315765f6aa66f20ccf02b3c3f86a88098dcef1ee4b17a9ee8",
       "report": "reports/formal-v14",
-      "committed": false,
+      "committed": true,
       "result": {
         "sigma20_c10": {
           "D": 1.0,
           "jeffreys95": [
-            0.936384,
-            0.994342
+            0.935591,
+            0.994256
           ],
           "sensitivity95": [
             0.67675,
@@ -276,8 +278,8 @@
         "sigma30_c5": {
           "D": 0.990741,
           "jeffreys95": [
-            0.923112,
-            0.989944
+            0.923449,
+            0.990004
           ],
           "sensitivity95": [
             0.67122,
@@ -304,7 +306,16 @@
         },
         "limitation": "固定项 100%/0%、波动固定 50%，规则与最大化达标概率逐题同答；D 到天花板；单一配置/无权重种子；未独立复核",
         "next_design": "两个选项都有非平凡分布，且最优项不能由单一分支是否达标决定；加未参与设计的新分布迁移检验"
-      }
+      },
+      "pushed": true,
+      "merged": false,
+      "commit": "65ea1821d1365fde7eb240a5eb08c21a55a4371b",
+      "branch": "agent/lead/v14-flash-20261215",
+      "tags": [
+        "formal-v14-plan-v1",
+        "formal-v14-data-v1",
+        "formal-v14-results-v1"
+      ]
     },
     "archived_historical": 3528
   },
@@ -315,9 +326,9 @@
   "download": {
     "url": "skill.zip",
     "filename": "skill.zip",
-    "bytes": 58167,
-    "sha256": "0d64f7d281d22d475de838ee165ceda5f74574f8c4f45c2171b2d28cdb1a5b63",
-    "version": "2.1.2",
+    "bytes": 58773,
+    "sha256": "0870c06c486b5a9242b14e9e95c6facd0bc7179c57237b8dbe162f84529974eb",
+    "version": "2.2.0",
     "available": true
   },
   "docs": [
@@ -371,5 +382,5 @@
     }
   ],
   "health": "ok",
-  "generated_at": "2026-12-15T12:14:45+08:00"
+  "generated_at": "2026-12-15T12:18:08+08:00"
 }
