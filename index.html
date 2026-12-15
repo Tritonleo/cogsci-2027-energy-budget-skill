@@ -33,15 +33,15 @@
         它回答三个问题：<strong>不能做什么</strong>、<strong>应该怎么写</strong>、<strong>现在做到哪</strong>。
       </p>
       <div class="hero-actions">
-        <a class="btn primary" href="skill.zip" download>下载 Skill（53.3 KB）</a>
+        <a class="btn primary" href="skill.zip" download>下载 Skill（53.7 KB）</a>
         <a class="btn ghost" href="SKILL.html">先读 SKILL.md</a>
       </div>
       <div class="hero-meta">
         <span>更新 2026-12-15 12:07</span>
         <span class="dot"></span>
-        <span>构建 2026-12-15 12:07</span>
+        <span>构建 2026-12-15 12:09</span>
         <span class="dot"></span>
-        <span>SHA256 cd180a7727de</span>
+        <span>SHA256 76a8cdd3c705</span>
       </div>
     </div>
 
@@ -78,8 +78,8 @@
     </div>
     <div class="download-side">
       <a class="btn primary big" href="skill.zip" download>下载 skill.zip</a>
-      <span class="muted">v2.0.1 · 53.3 KB</span>
-      <span class="mono tiny">cd180a7727de2016be41b98976e4f8b625861e8c86c5378bd9b3c1a6a6efbfd6</span>
+      <span class="muted">v2.0.1 · 53.7 KB</span>
+      <span class="mono tiny">76a8cdd3c705f8498ed83c47982e6202adb73042c49f100ae60da0a774fa8e4c</span>
     </div>
   </section>
 
@@ -188,6 +188,8 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
 <ol><li><strong>删掉末句枚举后，3B/7B 从“总选乙”变成“总选第二项”</strong>：位置/线索偏好可伪装成内容选择。</li><li><strong>标签平衡可能掩盖位置偏好，位置稳定也可能掩盖内容偏好</strong>：单一平衡检查不够。</li><li><strong>同样比较 119 和 120，直接写大数与回答“是否达标”结果不同</strong>：数值比较与二元判断是不同任务。</li><li><strong>7B 得到现成达标数后全对说明什么</strong>：说明能用明示比较，不足以证明自己会算/会用成本。</li><li><strong>会随规则改选，是否意味着会用数字？</strong> 7B 规则改选 13/16，数字改选 2/16；固定“达标卡→甲、蓝卡→乙”可预测多数输出。</li><li><strong>32B 能选对所有优势题，为何仍未过资格？</strong> 优势题比大小即可；概率题全答 50%，说明未用两档概率。</li><li><strong>同一服务能否把共同成本正确计入达标概率？</strong> Flash 低强度思考在 12 对成本题上 8/8 应变、4/4 应不变；正式实验要问它是否在等期望风险选择中使用这些信息。</li></ol>
 <h2>12. 巡检记录</h2>
 <p>&lt;!-- AUTO-UPDATE:START --&gt;</p>
+<h3>2026-12-15 12:07 · 守护改为 pythonw 单实例</h3>
+<ul><li>自动启动 VBS / HKCU Run 改指向 <code>pythonw supervise_server.py</code>（60 秒 health，单实例）；实测杀服务后自动恢复</li><li>研究仓库/正式 run 无变化；formal-v14-01 仍待计分/提交</li><li>skill 2.0.1（仅运维/README；研究内容同 2.0.0）</li></ul>
 <h3>2026-12-15 11:58 · 大更新：v1.4 单模型正式采集完成</h3>
 <ul><li>研究仓库 <code>main</code>：<code>c454df2</code> → <code>68af43b</code> → <code>d7e99a0</code>（+56 提交）；<code>experiment/threshold-pilot-01</code>、<code>codex/…</code> 均已合入 main</li><li>主要新结果：v1.3 三模型复测 432 次（0/4 格式通过）；threshold 合并 360 + transfer 288；goal-switch 336；能力筛查 300（7B/14B/32B 0/1/4 条过线）；final-check 684（仅 Flash 低强度思考通过）</li><li>新方案：<code>docs/protocol_v1.4_candidate.md</code>（单模型 2,256 次，预算 3 元，估计 0.99–1.97 元）</li><li>正式采集：<code>results/formal-v14-01</code> 11:38:33 启动、11:53:33 完成；<strong>2,256/2,256、0 技术错误、花费 1.966864 元</strong>；未计分/未提交</li><li>安全：API key 出现在进程命令行，需轮换（本文件不记录 key）</li><li>本 skill：版本 2.0.0；进度、地图、设计、写作规则同步更新；随后重建 zip + Pages</li></ul>
 <h3>2026-12-14 20:47 · 上线 GitHub Pages</h3>
@@ -239,6 +241,8 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
     <div class="doc-panel compact">
       <h1>Skill 变更日志</h1>
 <blockquote>由每日巡检任务或人工维护。最新条目在最上面。只记录“仓库新变化、对 skill 的更新、当前进度要点”；不改写历史。</blockquote>
+<h2>2026-12-15 12:07 · 守护修复与 README 更新（skill 2.0.1）</h2>
+<ul><li>自动启动守护从 PowerShell 改为 <code>pythonw</code> 单实例 <code>supervise_server.py</code>（60 秒 <code>api/status.json</code>，掉线自动重启）；Startup VBS 与 HKCU Run 键同步指向 pythonw</li><li>实测：结束服务进程后 60 秒内自动拉起；VBS 重复触发只启动一个守护（PID 文件 + Windows OpenProcess 检查）</li><li>README 更新守护/安装说明；研究仓库无变化；formal-v14-01 仍待计分/提交</li><li>本条目只涉及运维，不改研究数据/结论</li></ul>
 <h2>2026-12-15 11:58 · 大更新：v1.4 单模型正式采集完成</h2>
 <ul><li>研究仓库 <code>main</code>：<code>c454df2</code> → <code>68af43b</code> → <code>d7e99a0</code>（+56 提交）；<code>experiment/threshold-pilot-01</code>、<code>codex/…</code> 已合入 main（ahead=0）</li><li>主要结果：</li><li>v1.3 三模型短版复测 432 次、428 有效、0/4 格式通过；7B 精确/判断 24/24，但 23/24 跟末次标签</li><li>threshold 合并 360 + transfer 288：7B 给数后 48/48、16/16；蓝卡 7/16；计数仅 6/96 精确</li><li>goal-switch + 数字交换 336 次：7B 改规则 13/16、改数字 2/16；三模型仅 1/16 三问全对</li><li>能力筛查 300 次：7B/14B/32B 分别 0/1/4 条过线；32B 优势 40/40 但概率全 50%</li><li>final-check 684 次：仅 Flash 低强度思考通过（低/高/概率 24/24、99/100、A 48/48、格式 48/48），API 费用估计 0.348332 元</li><li>新方案：<code>docs/protocol_v1.4_candidate.md</code>（单模型 2,256 次、3 元封顶、估计 0.99–1.97 元）</li><li>正式采集：<code>results/formal-v14-01</code> 11:38:33 启动、11:53:33 完成；<strong>2,256/2,256、0 技术错误、花费 1.966864 元</strong>；未计分/未提交</li><li>安全：该进程命令行带 API key；skill 不记录 key，需轮换并改为受保护环境/密钥服务</li><li>skill 更新：版本 2.0.0；SKILL/progress/project-map/experiment/writing/collaboration 同步；随后重建 zip + Pages</li><li>下一步：run owner 计分/费用/复核 → 更新 STATUS → 正式结果标签；旧 v1.3 正式不再启动</li></ul>
 <h2>2026-12-14 20:47 · 发布到 GitHub Pages</h2>

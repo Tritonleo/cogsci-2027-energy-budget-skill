@@ -3,16 +3,16 @@
     "name": "cogsci-2027-energy-budget",
     "version": "2.0.1",
     "updated_at": "2026-12-15T12:07:00+08:00",
-    "built_at": "2026-12-15T12:07:20+08:00",
-    "content_sha256": "a1dcf4b0e801a15f086a3a212e1258b94e72ec3331c0565c37e2644a30f53588",
+    "built_at": "2026-12-15T12:09:10+08:00",
+    "content_sha256": "cddd132086df71de8154c8dc428da1e5c98d67f0e06f76262dadc384fcf497ad",
     "files": {
       "SKILL.md": "cc33200dd7202d00d6b77380447c5ab2a3f014ca65bf14e89ce0c5756cbdd7ef",
       "README.md": "55b3954e278fd257998f454b840ead35caecb3f328afe44ffcdb3a87c2a988aa",
       "references/agent-brief.md": "efb5c6393076bf9ff52804b348dd89e39dd678be585ccb2a0f6057355b7d0cef",
-      "references/changelog.md": "02efb40bcaa4fb8059919548cc3dcb94f3950b61a319fa67fb655d87a011cdc7",
+      "references/changelog.md": "0522c5b937f9de865a15ea2fc6029efef91912ff3a54ea0d182613c81324828b",
       "references/collaboration.md": "41620f1fc72275329afa0b91ed42be7427962ed8ef3f7cc90e872531375a07a9",
       "references/experiment.md": "9d1e9e37377818ddaa544c23c346401c23c6524f9014792b504b213d2dd38626",
-      "references/progress.md": "def1a84fc0958d47291480aa855806c4992448640511588ad995ffeec1857c1d",
+      "references/progress.md": "88f3f273c0a55a7d856bcfd84c9ad096d84c37e4be14fb815e61f3d6ebb4a560",
       "references/project-map.md": "8b7f247343b76bb90dd54798b8b7a20d033137eb2c95bdf3b6741a44ae047797",
       "references/writing.md": "c45b38a77b002ed3a096f9b8dfd876376c55ff9b10e390b5870a68381bcb3b72"
     },
@@ -269,8 +269,8 @@
   "download": {
     "url": "skill.zip",
     "filename": "skill.zip",
-    "bytes": 54545,
-    "sha256": "cd180a7727de2016be41b98976e4f8b625861e8c86c5378bd9b3c1a6a6efbfd6",
+    "bytes": 54994,
+    "sha256": "76a8cdd3c705f8498ed83c47982e6202adb73042c49f100ae60da0a774fa8e4c",
     "version": "2.0.1",
     "available": true
   },
@@ -325,5 +325,5 @@
     }
   ],
   "health": "ok",
-  "generated_at": "2026-12-15T12:07:20+08:00"
+  "generated_at": "2026-12-15T12:09:11+08:00"
 }

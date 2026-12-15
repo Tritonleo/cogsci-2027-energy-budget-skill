@@ -64,6 +64,8 @@
 <ol><li><strong>删掉末句枚举后，3B/7B 从“总选乙”变成“总选第二项”</strong>：位置/线索偏好可伪装成内容选择。</li><li><strong>标签平衡可能掩盖位置偏好，位置稳定也可能掩盖内容偏好</strong>：单一平衡检查不够。</li><li><strong>同样比较 119 和 120，直接写大数与回答“是否达标”结果不同</strong>：数值比较与二元判断是不同任务。</li><li><strong>7B 得到现成达标数后全对说明什么</strong>：说明能用明示比较，不足以证明自己会算/会用成本。</li><li><strong>会随规则改选，是否意味着会用数字？</strong> 7B 规则改选 13/16，数字改选 2/16；固定“达标卡→甲、蓝卡→乙”可预测多数输出。</li><li><strong>32B 能选对所有优势题，为何仍未过资格？</strong> 优势题比大小即可；概率题全答 50%，说明未用两档概率。</li><li><strong>同一服务能否把共同成本正确计入达标概率？</strong> Flash 低强度思考在 12 对成本题上 8/8 应变、4/4 应不变；正式实验要问它是否在等期望风险选择中使用这些信息。</li></ol>
 <h2>12. 巡检记录</h2>
 <p>&lt;!-- AUTO-UPDATE:START --&gt;</p>
+<h3>2026-12-15 12:07 · 守护改为 pythonw 单实例</h3>
+<ul><li>自动启动 VBS / HKCU Run 改指向 <code>pythonw supervise_server.py</code>（60 秒 health，单实例）；实测杀服务后自动恢复</li><li>研究仓库/正式 run 无变化；formal-v14-01 仍待计分/提交</li><li>skill 2.0.1（仅运维/README；研究内容同 2.0.0）</li></ul>
 <h3>2026-12-15 11:58 · 大更新：v1.4 单模型正式采集完成</h3>
 <ul><li>研究仓库 <code>main</code>：<code>c454df2</code> → <code>68af43b</code> → <code>d7e99a0</code>（+56 提交）；<code>experiment/threshold-pilot-01</code>、<code>codex/…</code> 均已合入 main</li><li>主要新结果：v1.3 三模型复测 432 次（0/4 格式通过）；threshold 合并 360 + transfer 288；goal-switch 336；能力筛查 300（7B/14B/32B 0/1/4 条过线）；final-check 684（仅 Flash 低强度思考通过）</li><li>新方案：<code>docs/protocol_v1.4_candidate.md</code>（单模型 2,256 次，预算 3 元，估计 0.99–1.97 元）</li><li>正式采集：<code>results/formal-v14-01</code> 11:38:33 启动、11:53:33 完成；<strong>2,256/2,256、0 技术错误、花费 1.966864 元</strong>；未计分/未提交</li><li>安全：API key 出现在进程命令行，需轮换（本文件不记录 key）</li><li>本 skill：版本 2.0.0；进度、地图、设计、写作规则同步更新；随后重建 zip + Pages</li></ul>
 <h3>2026-12-14 20:47 · 上线 GitHub Pages</h3>
