@@ -100,14 +100,16 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
 git fetch --prune --tags origin &quot;+refs/heads/*:refs/remotes/origin/*&quot;，检查所有
 origin 分支（不假设 HEAD 是 main）。
 若有新提交：看 git log/diff，优先读 README、docs/STATUS.md、docs/protocol*.md、
-docs/retest*.md、config/*、reports/*、src/*、experiments/*；用中文总结
-“做了什么/证据/对结论的影响/下一步”。未合并分支单列，不并入 main 的已完成。
-更新 references/progress.md（当前快照/阻塞/下一步）、references/changelog.md（顶部追加）、
-references/project-map.md（结构变化时）、SKILL.md（updated/version）。
-运行 python scripts/build_skill.py 重建 zip；检查 http://127.0.0.1:8899/health；
-若服务未起，运行 scripts/start_server.ps1。
-不要修改 results/ 原始数据，不把原始数据放公开位置，不按方向改材料/模型；
-新费用先报告并等授权。最后向用户汇报今日新增、当前进度、阻塞、下一步。</code></pre>
+docs/retest*.md、docs/ability*.md、docs/final_check*.md、config/*、reports/*、src/*、
+experiments/*；用中文总结“做了什么/证据/对结论的影响/下一步”。未合并分支单列，
+不并入 main 的已完成；正在跑/刚跑完未提交的 formal run 单列，标注未复核。
+更新 references/progress.md（当前快照/阻塞/下一步/巡检记录）、references/changelog.md
+（顶部追加）、结构变化时 project-map.md 与 experiment.md、SKILL.md（version/updated）。
+运行 python scripts/build_skill.py；再运行 scripts/publish_site.ps1 重建 site/ 并推送
+公开仓库；确认 https://tritonleo.github.io/cogsci-2027-energy-budget-skill/ 返回新版本。
+检查 http://127.0.0.1:8899/health；若服务未起，运行 scripts/start_server.ps1。
+不要修改研究仓库、不 push 研究仓库、不覆盖 results/、不杀正在跑的采集；不按方向
+改材料/模型；新费用先报告并等授权；不把 API key/原始数据放进 skill 或网页。</code></pre>
 <h2>5. 不要粘贴给子 AI 的东西</h2>
 <ul><li>原始响应全文、模型权重路径、凭据、私人 token。</li><li>未冻结的临时结论（把它标成“探索性”再传）。</li><li>网页/对话里的二手摘要；让子 AI 读仓库原文。</li></ul>
     </div>

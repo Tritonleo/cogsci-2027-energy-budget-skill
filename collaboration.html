@@ -84,6 +84,8 @@ git switch -c agent/&lt;agent-id&gt;/&lt;topic&gt;-&lt;yyyymmdd&gt; origin/main<
 <p>标签是给复核和写作引用的锚点，命名沿用仓库：</p>
 <ul><li><code>protocol-v1.2</code> / <code>protocol-v1.3</code></li><li><code>materials-v1.3</code></li><li><code>tech-freeze-v1.3</code> / <code>tech-results-v1.3</code></li><li><code>pretest-plan-v1.3</code> / <code>pretest-1.5b-v1.3</code> / <code>pretest-3b-v1.3</code> / <code>pretest-7b-v1.3</code> / <code>pretests-complete-v1.3</code></li><li><code>power-v1.3</code></li><li><code>label-check-plan-v1.3</code> / <code>label-check-results-v1.3</code></li><li><code>retest-plan-v1</code> / <code>retest-1.5b-v1</code> / <code>retest-3b-v1</code></li><li><code>number-probe-plan-v1</code></li></ul>
 <p>新标签先和 lead 确认；不要重复使用旧标签名，不要移动/删除已发布标签。</p>
+<h3>5.4 凭据与预算</h3>
+<ul><li>API key 只从环境变量/密钥服务读取；不写入脚本、日志、提交、命令行参数。若发现 key 出现在命令行/日志/进程环境：立即报告、停止扩散、轮换 key。</li><li>正式 API 预算按方案封顶（v1.4 为 3 元）；发出前计入在途/最大费用；余额不足暂停；实际费用按 usage + 官方单价核算并标注“估计”。</li><li>试用授权不自动延伸为正式授权；新费用先报预算并等用户确认。</li></ul>
 <h2>6. 并发与冲突</h2>
 <ul><li><strong>默认串行</strong>：同一测量环节（材料、模型、计分、统计）同时只允许一个写入者。</li><li>两个 AI 都要改同一文件：后到者停手；由 lead 决定拆分或排队。</li><li>远端已前进：<code>git fetch</code> 后 <code>git rebase origin/main</code>；冲突时保留双方语义，逐行解决，跑测试；不要用 <code>-X ours/theirs</code> 整文件吞掉。</li><li>已经推送的历史：不 amend、不 rebase 公共分支、不 force push。</li><li>发现别人分支正在做同一件事：先发消息/写交接，不要重复劳动；若必须并行，拆成不重叠的文件/模块。</li></ul>
 <h2>7. 沟通格式</h2>
@@ -103,7 +105,7 @@ git switch -c agent/&lt;agent-id&gt;/&lt;topic&gt;-&lt;yyyymmdd&gt; origin/main<
 <ul><li>“应该没问题”“看起来显著”“大概齐”——没有数字/区间/命令。</li><li>把试点数字说成正式结果。</li><li>把“检索没找到”说成“没人研究过”。</li><li>把“模型没表现出效应”说成“模型没有该能力”。</li></ul>
 <h2>8. 升级与停止</h2>
 <p>立即停止并报告的情况：</p>
-<ol><li>需要新费用/新 API/新模型，未获授权；</li><li>需要把原始数据/提示/权重放到公开位置；</li><li>需要改 <code>results/</code> 旧文件、改已发布标签、force push；</li><li>需要按结果方向改材料/筛模型/挑样本；</li><li>两个来源（仓库 vs skill vs 用户）指令冲突；</li><li>数据哈希对不上、原始响应丢失、计分无法复算；</li><li>发现隐私/凭据泄露风险。</li></ol>
+<ol><li>需要新费用/新 API/新模型，未获授权；</li><li>需要把原始数据/提示/权重放到公开位置；</li><li>需要改 <code>results/</code> 旧文件、改已发布标签、force push；</li><li>需要按结果方向改材料/筛模型/挑样本；</li><li>两个来源（仓库 vs skill vs 用户）指令冲突；</li><li>数据哈希对不上、原始响应丢失、计分无法复算；</li><li>发现隐私/凭据泄露风险（例如 API key 出现在命令行、日志、进程环境或提交中）；</li><li>正式采集/长跑正在进行：不要切换分支、不要 commit/push、不要改 <code>results/</code>、不要杀进程；等 <code>complete.json</code> 出现，或用独立 worktree 只读复核。</li></ol>
 <p>停止不是失败：写清“我停在哪、为什么、可选方案、需要谁决策”，比擅自绕过更符合项目原则。</p>
 <h2>9. 交接清单</h2>
 <ul><li>[ ] 分支已推送（若允许）；HEAD 与 <code>origin/main</code> 关系说明。</li><li>[ ] 新 run 目录完整（responses/metadata/complete），哈希核对通过。</li><li>[ ] 报告/图表已由脚本重建；命令可复制。</li><li>[ ] <code>docs/STATUS.md</code> 已由 lead 更新（或已提案）。</li><li>[ ] 标签已打/待打说明。</li><li>[ ] <code>sync_private.sh</code> / <code>backup.sh</code> 是否已跑。</li><li>[ ] 未决问题与下一步写进交接。</li><li>[ ] 没有把 <code>work/</code>、日志、权重、bundle 提交。</li></ul>
