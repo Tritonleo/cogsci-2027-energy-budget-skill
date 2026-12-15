@@ -1,8 +1,8 @@
 ﻿---
 name: cogsci-2027-energy-budget
 description: 参与 Tritonleo/cogsci-2027-energy-budget（CogSci 2027 能量预算 × LLM 风险选择）时的多 AI 协作规范、写作指南、项目地图与实时进度。任何 AI 在读写该项目、生成材料、跑模型、做分析、写报告或论文之前，先完整读取本 skill；它规定红线、文件所有权、分支与评审流程、代码/材料/统计/API 调用写法，以及当前做到哪一步。
-version: 2.1.0
-updated: 2026-12-15T12:10+08:00
+version: 2.1.1
+updated: 2026-12-15T12:13+08:00
 repo: git@github.com:Tritonleo/cogsci-2027-energy-budget.git
 visibility: private
 hosted: https://tritonleo.github.io/cogsci-2027-energy-budget-skill/
@@ -190,6 +190,8 @@ cogsci-2027-energy-budget/
 
 **已归档历史调用**：3,528（本地 2,916 + API 612）；**v1.4 正式调用**：2,256/2,256（已计分，未提交/未复核）。
 
+**结果解读（转述计分表，未独立复核）**：1,295/1,296 次选择符合“固定项结算后≥120 则固定，否则波动”；忽略成本只对 1,081/1,296；36 个组合中 71/72 完全分离，唯一例外 plan-2123。**关键限制**：本设计固定项只有 100%/0%、波动固定 50%，所以“按结算是否达标”与“比较两个达标概率”逐题同答——不能区分完整计算与结构识别，D 已到天花板，无法估计分级敏感度；单一模型/服务，无权重哈希/种子。下一轮应改用两个选项都有非平凡分布的材料，并加未参与设计的新分布迁移检验，而不是继续加样本。
+
 **当前阻塞**：
 
 1. 正式结果未复核/未提交：D=1.000/0.9907、2,256 全有效、0 缺失；数据过于整齐，需核对材料/提示/解析/哈希，排除泄漏或确定性作答后再提交/打标签。
@@ -269,5 +271,6 @@ git config core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe"
 ---
 
 *本 skill 由 DSH 维护；版本/更新时间见 frontmatter 和网页 `/api/status.json`。*
+
 
 

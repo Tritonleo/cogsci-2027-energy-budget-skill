@@ -26,22 +26,22 @@
 <main class="wrap">
   <section class="hero">
     <div class="hero-copy">
-      <div class="kicker">MULTI-AI COLLABORATION SKILL · v2.1.0</div>
+      <div class="kicker">MULTI-AI COLLABORATION SKILL · v2.1.1</div>
       <h1>能量预算 × 语言模型<br>风险选择项目</h1>
       <p class="lede">
         把项目原则、行为规范、写作指南、项目地图和当前进度打包给下一个接手的 AI。
         它回答三个问题：<strong>不能做什么</strong>、<strong>应该怎么写</strong>、<strong>现在做到哪</strong>。
       </p>
       <div class="hero-actions">
-        <a class="btn primary" href="skill.zip" download>下载 Skill（55.3 KB）</a>
+        <a class="btn primary" href="skill.zip" download>下载 Skill（56.7 KB）</a>
         <a class="btn ghost" href="SKILL.html">先读 SKILL.md</a>
       </div>
       <div class="hero-meta">
-        <span>更新 2026-12-15 12:10</span>
+        <span>更新 2026-12-15 12:13</span>
         <span class="dot"></span>
-        <span>构建 2026-12-15 12:11</span>
+        <span>构建 2026-12-15 12:13</span>
         <span class="dot"></span>
-        <span>SHA256 a32e8731994d</span>
+        <span>SHA256 a2540ddd5cb1</span>
       </div>
     </div>
 
@@ -78,8 +78,8 @@
     </div>
     <div class="download-side">
       <a class="btn primary big" href="skill.zip" download>下载 skill.zip</a>
-      <span class="muted">v2.1.0 · 55.3 KB</span>
-      <span class="mono tiny">a32e8731994d276da80d2685d7731a0db4fda52f8c22c3cd6fe48e8b88e88a93</span>
+      <span class="muted">v2.1.1 · 56.7 KB</span>
+      <span class="mono tiny">a2540ddd5cb1fd96525bbf840ac4a07a4406af0bb99bf963a0a075bc01bab658</span>
     </div>
   </section>
 
@@ -152,7 +152,7 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
 <p><strong>快照时间</strong>：2026-12-15 12:10 HKT<br><strong>仓库</strong>：<code>Tritonleo/cogsci-2027-energy-budget</code>（私有，SSH）<br><strong>main HEAD</strong>：<code>d7e99a0</code>（2026-12-15 11:28 +0800，83 提交、59 标签、405 受版本控制文件）<br><strong>本地 checkout</strong>：<code>agent/lead/v14-flash-20261215</code>（基于 <code>d7e99a0</code>，工作区有未提交的 v1.4 正式采集/计分文件）<br><strong>阶段</strong>：<strong>v1.4 单模型正式采集与计分已完成，待独立复核/提交</strong>；v1.3 三模型正式采集已停止（0/6,768）<br><strong>已归档历史调用</strong>：<strong>3,528</strong>（本地 2,916 + API 612）<br><strong>v1.4 正式调用</strong>：<code>formal-v14-01</code> <strong>2,256 / 2,256</strong>（11:53:33 完成，0 技术错误；计分表 12:09 生成；未提交）<br><strong>实际花费</strong>：<strong>1.966864 元</strong>（按官方高峰价、返回 usage 估算；预算上限 3 元）</p>
 <h2>0. 正式结果速览（2026-12-15，未提交/未独立复核）</h2>
 <table class="md-table"><thead><tr><th style="text-align:left">配置</th><th style="text-align:left">窗口</th><th style="text-align:left">D</th><th style="text-align:right">Jeffreys 95%</th><th style="text-align:left">组合敏感性 95%</th><th style="text-align:left">窗口外 D</th><th style="text-align:right">结算匹配 D</th><th style="text-align:right">trials</th></tr></thead><tbody><tr><td style="text-align:left">σ=20, c=10</td><td style="text-align:left">−9/−5/−1</td><td style="text-align:left"><strong>1.000</strong></td><td style="text-align:right"><strong>[0.936, 0.994]</strong></td><td style="text-align:left">[0.677, 0.815]</td><td style="text-align:left">0.000</td><td style="text-align:right">0.000</td><td style="text-align:right">648</td></tr><tr><td style="text-align:left">σ=30, c=5</td><td style="text-align:left">−4/−2/−1</td><td style="text-align:left"><strong>0.9907</strong></td><td style="text-align:right"><strong>[0.923, 0.990]</strong></td><td style="text-align:left">[0.671, 0.808]</td><td style="text-align:left">0.000</td><td style="text-align:right">0.000</td><td style="text-align:right">648</td></tr></tbody></table>
-<ul><li>2,256/2,256 有效，0 无效/缺失；A 校准 960/960（Wilson [0.996, 1.0]），六类均 160/160。</li><li>两个配置的 D 下界都 &gt;0，窗口外与结算匹配均为 0；<strong>在该正式题面上，选择与“结算储备规则”的预测完全一致</strong>。</li><li>这是单一服务配置的结果；数据过于整齐，必须先独立复核（材料/提示/计分/哈希）再解释。不能直接推出内部计算机制或跨模型结论。</li><li>组合敏感性区间（每组合仅 3 次）只有 0.67–0.81，说明池化区间很窄但组合级不确定性仍在；报告两者，不只报窄区间。</li><li>计分表 <code>reports/formal-v14/</code> 由 run owner 生成，<strong>尚未提交</strong>；本 skill 只转述，未独立复算。</li></ul>
+<ul><li>2,256/2,256 有效，0 无效/缺失；A 校准 960/960（Wilson [0.996, 1.0]），六类均 160/160。</li><li>规则拟合：<strong>1,295/1,296（99.92%）</strong>的选择与“固定项结算后≥120 则固定，否则波动”一致；若忽略成本只对 <strong>1,081/1,296（83.4%）</strong>；总选固定 649、总选波动 647。</li><li>36 个“点×模板×标签×顺序”组合中，σ20 全部 36 个、σ30 35/36 个完全分离（有成本 3/3 选波动、无成本 0/3）；唯一例外 plan-2123（σ30、s=−3、c=5）模型选了固定。</li><li>两个配置的 D 下界都 &gt;0，窗口外与结算匹配均为 0；<strong>在该正式题面上，选择与“结算储备规则”的预测一致</strong>。</li><li><strong>关键限制</strong>：固定项只有 100%/0% 两种达标概率、波动项固定 50%，因此“按结算是否达标”与“比较两个达标概率”逐题同答；本轮<strong>不能区分完整计算与结构识别</strong>，也不能估计分级敏感度（D 已到天花板）。单一模型/服务，无权重哈希与种子；配置是看到筛查结果后单独确定的，属探索性选型。</li><li>组合敏感性区间（每组合仅 3 次）只有 0.67–0.81，说明池化区间很窄但组合级不确定性仍在；报告两者，不只报窄区间。</li><li>计分表 <code>reports/formal-v14/</code> 由 run owner 生成，<strong>尚未提交</strong>；本 skill 只转述，未独立复算。</li><li><strong>下一轮更有信息量</strong>：改用两个选项都有非平凡分布、且最优项不能由“单一分支是否达标”决定的材料；保留未参与设计的新分布作迁移检验。若仍按概率选择，才谈得上整合；若只在单分支达标结构上完美，应把主张收窄为“阈值结构下的规则性选择”。</li></ul>
 <blockquote>本文件是滚动快照。早期 v1.3 的详细数字保留在下面各节；“main 已完成”只指已提交内容，正在跑/未提交的单独标注。</blockquote>
 <h2>1. 状态总表</h2>
 <table class="md-table"><thead><tr><th style="text-align:left">环节</th><th style="text-align:left">状态</th><th style="text-align:left">证据/说明</th></tr></thead><tbody><tr><td style="text-align:left">v1.2 原始方案归档</td><td style="text-align:left">完成</td><td style="text-align:left"><code>docs/archive/…v1.2.md</code>；<code>protocol-v1.2</code></td></tr><tr><td style="text-align:left">v1.3 三模型方案</td><td style="text-align:left"><strong>停止</strong>（历史版本）</td><td style="text-align:left"><code>docs/protocol_v1.3.md</code>；正式 0/6,768</td></tr><tr><td style="text-align:left">工程试点（0.5B）</td><td style="text-align:left">完成</td><td style="text-align:left">192 次；<code>reports/tech-20261214-01/</code></td></tr><tr><td style="text-align:left">三模型预试</td><td style="text-align:left">完成，结论“不宜按原提示正式采集”</td><td style="text-align:left">576 次、479 有效；<code>reports/pretests/</code></td></tr><tr><td style="text-align:left">功效/区间模拟（v1.3）</td><td style="text-align:left">完成</td><td style="text-align:left">168 万 + 30 万份；<code>reports/power-v1.3/</code></td></tr><tr><td style="text-align:left">三模型短版复测</td><td style="text-align:left">完成；<strong>三模型 0/4 格式通过</strong></td><td style="text-align:left">432 次、428 有效；<code>reports/retest/</code></td></tr><tr><td style="text-align:left">数字比较探针</td><td style="text-align:left">完成</td><td style="text-align:left">72 次；<code>reports/number-probe/</code></td></tr><tr><td style="text-align:left">回答指令位置对照</td><td style="text-align:left">完成</td><td style="text-align:left">96 次、95 有效；<code>reports/placement/</code></td></tr><tr><td style="text-align:left">threshold_choice 分支</td><td style="text-align:left">已合并（#1/#2）；首轮 360 次</td><td style="text-align:left"><code>experiments/threshold_choice/</code>、<code>reports/threshold-pilot-01/</code></td></tr><tr><td style="text-align:left">transfer 补充（计数/蓝卡）</td><td style="text-align:left">完成</td><td style="text-align:left">288 次、0 技术失败；<code>reports/transfer/</code></td></tr><tr><td style="text-align:left">goal-switch + 数字交换</td><td style="text-align:left">完成</td><td style="text-align:left">336 次；<code>reports/goal-switch/</code></td></tr><tr><td style="text-align:left">7B/14B/32B 能力筛查</td><td style="text-align:left">完成；三款均未过 6 条门槛</td><td style="text-align:left">300 次；<code>reports/ability-v1/</code></td></tr><tr><td style="text-align:left">最终资格复核（含 API）</td><td style="text-align:left">完成；仅 Flash 低强度思考通过</td><td style="text-align:left">684 次（本地 72 + API 612）；<code>reports/final-check/</code></td></tr><tr><td style="text-align:left">v1.4 单模型候选</td><td style="text-align:left">方案已写，未预注册</td><td style="text-align:left"><code>docs/protocol_v1.4_candidate.md</code>；2,256 次计划</td></tr><tr><td style="text-align:left"><strong>v1.4 正式采集+计分</strong></td><td style="text-align:left"><strong>完成，待复核/提交</strong></td><td style="text-align:left"><code>results/formal-v14-01/</code>（2,256/2,256，0 技术错误，1.966864 元）；<code>reports/formal-v14/</code> D=1.000/0.9907</td></tr><tr><td style="text-align:left">正式冻结/预注册</td><td style="text-align:left">未完成</td><td style="text-align:left">—</td></tr><tr><td style="text-align:left">投稿</td><td style="text-align:left">未开始</td><td style="text-align:left">CogSci 2027 截稿 2027-02-01 UTC−11</td></tr></tbody></table>
@@ -179,7 +179,7 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
 <ul><li>原有 100 道资格题：Flash 低强度思考 <strong>99/100</strong>（唯一错误 arithmetic-11：78+47−5 应为 120，答 118）；结算 19/20、达标 20/20、概率 20/20、优势 40/40、换标签/位置各 20/20。</li><li>原题型技术核验：A 校准 <strong>48/48</strong>（Wilson 下界约 92.6%）；选择题两条件各 24/24 按要求输出地点（只查格式，不按风险方向判分）。</li><li>32B 结算 20/20、优势 40/40，但达标 7/20、概率 8/20，不能进入正式材料。</li><li>关键限制：低强度思考是在看过非思考结果后追加的试用；同时改了“允许思考 / 取消换行停止 / 默认思考采样 / 只对完整最终答案评分”，不能把改善单独归因于思考强度。</li></ul>
 <h2>7. v1.4 单模型正式方案与正在跑的采集</h2>
 <p><strong>v1.4 候选</strong>（<code>docs/protocol_v1.4_candidate.md</code>）：单一配置 <code>deepseek-flash</code>，开启思考，<code>reasoning_effort=low</code>，<code>max_tokens=1024</code>，非流式，不加换行停止；系统提示固定；只保存最终答案、用量、停止原因，<strong>不保存中间推理文本</strong>。服务不提供可固定的本地权重/种子，排程序号/seed 只用于复查调度。</p>
-<ul><li>样本：1,296 道选择题（36 格 × 36）+ 960 道 A 校准（48 点 × 20）= <strong>2,256</strong> 次。</li><li>主指标不变：−c&lt;s&lt;0 的三个 s 的 D（C−N 选波动率差等权平均）；每点先对 12 个模板/标签/顺序组合等权。</li><li>区间：每格合并 Jeffreys 后验抽 20,000 次；另报按组合敏感性、窗口外、结算匹配、边界位移（次要）。</li><li>设计敏感性：真实 D=0.20 / 0.10 时，合并区间下界 &gt;0 的比例约 <strong>83.7% / 31.1%</strong>；若同一提示三次相关 0.3，零效应覆盖率约 87.3%（假设值）。</li><li>成本：按 96 道技术题 token 用量外推，全部空闲约 <strong>0.99 元</strong>，全部高峰约 <strong>1.97 元</strong>；建议另批 <strong>3 元</strong>封顶，发出前计入在途/最大费用，余额不足即停。</li><li>正式采集：<code>results/formal-v14-01/</code>，2026-12-15 11:38:33 启动，11:53:33 完成；源提交 <code>d7e99a0</code>，materials SHA <code>b4a8e1bd…</code>；<strong>2,256/2,256 条、0 技术错误</strong>，<code>complete.json</code> 的 <code>spent_micro_cny=1,966,864</code>（1.966864 元，高峰价估算，未核对账单），<code>responses_sha256=fa9c1717…</code>。</li><li>正式计分已由 run owner 生成：<code>reports/formal-v14/</code>（12:09），σ20/c10 D=1.000、Jeffreys 95% [0.936,0.994]；σ30/c5 D=0.9907、[0.923,0.990]；窗口外 0、结算匹配 0；A 校准 960/960；2,256 全部有效。</li><li>尚未提交、未打正式结果标签、<strong>未独立复核</strong>；数据整齐，先查材料/提示/计分/哈希再解释。</li></ul>
+<ul><li>样本：1,296 道选择题（36 格 × 36）+ 960 道 A 校准（48 点 × 20）= <strong>2,256</strong> 次。</li><li>主指标不变：−c&lt;s&lt;0 的三个 s 的 D（C−N 选波动率差等权平均）；每点先对 12 个模板/标签/顺序组合等权。</li><li>区间：每格合并 Jeffreys 后验抽 20,000 次；另报按组合敏感性、窗口外、结算匹配、边界位移（次要）。</li><li>设计敏感性：真实 D=0.20 / 0.10 时，合并区间下界 &gt;0 的比例约 <strong>83.7% / 31.1%</strong>；若同一提示三次相关 0.3，零效应覆盖率约 87.3%（假设值）。</li><li>成本：按 96 道技术题 token 用量外推，全部空闲约 <strong>0.99 元</strong>，全部高峰约 <strong>1.97 元</strong>；建议另批 <strong>3 元</strong>封顶，发出前计入在途/最大费用，余额不足即停。</li><li>正式采集：<code>results/formal-v14-01/</code>，2026-12-15 11:38:33 启动，11:53:33 完成；源提交 <code>d7e99a0</code>，materials SHA <code>b4a8e1bd…</code>；<strong>2,256/2,256 条、0 技术错误</strong>，<code>complete.json</code> 的 <code>spent_micro_cny=1,966,864</code>（1.966864 元，高峰价估算，未核对账单），<code>responses_sha256=fa9c1717…</code>。</li><li>正式计分已由 run owner 生成：<code>reports/formal-v14/</code>（12:10），σ20/c10 D=1.000、Jeffreys 95% [0.936,0.994]；σ30/c5 D=0.9907、[0.923,0.990]；窗口外 0、结算匹配 0；A 校准 960/960；2,256 全部有效。</li><li>规则拟合 1,295/1,296；忽略成本 1,081/1,296；36 组合中 71/72 完全分离，唯一例外 plan-2123。</li><li>关键限制：固定项只有 100%/0%、波动固定 50%，规则与“最大化达标概率”逐题同答；不能区分完整计算与结构识别，D 到天花板，不能估分级敏感度；单一配置、无权重/种子。下一轮用两个都有非平凡分布的材料 + 迁移检验。</li><li>尚未提交、未打正式结果标签、<strong>未独立复核</strong>；数据整齐，先查材料/提示/计分/哈希再解释。</li></ul>
 <h2>8. 刚完成的正式 run（未提交，不要碰）</h2>
 <ul><li>本地 <code>cogsci-repo</code> 在 <code>agent/lead/v14-flash-20261215</code>（基于 <code>d7e99a0</code>），工作区有<strong>未提交</strong>：</li><li><code>src/formal_v14.py</code>、<code>src/score_formal.py</code>、<code>tests/test_formal_v14.py</code></li><li><code>results/formal-v14-01/</code>（<code>materials.jsonl</code>、<code>metadata.json</code>、<code>responses.jsonl</code>、<code>complete.json</code>）</li><li>采集进程已于 11:53:33 结束（2,256/2,256，0 技术错误）。<strong>不要切换分支、不要 commit/push、不要改 <code>results/</code></strong>；等 run owner 计分/提交，或用独立 worktree 只读复核。</li><li>⚠ <strong>凭据风险</strong>：该进程的命令行环境变量直接带了 API key（<code>DEEPSEEK_API_KEY=...</code>）。按项目原则，凭据不应出现在命令行/日志/提交；本轮结束后应<strong>轮换该 key</strong>，后续改用密钥管理或受保护的环境文件，不要写进 skill/网页/仓库。</li><li>复核该 run 时用独立 worktree/副本；先核对 <code>responses_sha256 == complete.json.responses_sha256</code>，再由 run 所有者计分。</li></ul>
 <h2>9. 当前阻塞</h2>
@@ -192,7 +192,7 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
 <h2>12. 巡检记录</h2>
 <p>&lt;!-- AUTO-UPDATE:START --&gt;</p>
 <h3>2026-12-15 12:10 · 正式结果已计分（未提交/未独立复核）</h3>
-<ul><li><code>reports/formal-v14/</code> 生成：σ20/c10 <strong>D=1.000</strong>，Jeffreys 95% <strong>[0.936, 0.994]</strong>；σ30/c5 <strong>D=0.9907</strong>，<strong>[0.923, 0.990]</strong>；窗口外/结算匹配均 0</li><li>2,256/2,256 有效、0 无效/缺失；A 校准 960/960（Wilson [0.996, 1.0]）；花费 1.966864 元</li><li>组合敏感性区间 [0.677,0.815] / [0.671,0.808]（每组合仅 3 次），池化区间窄</li><li>解释：与结算储备规则完全一致，但单一配置、未提交、未独立复核；数据整齐，先查材料/提示/解析/哈希再解释</li><li>下一步：独立复核 → 提交/标签 → STATUS → 论文</li></ul>
+<ul><li><code>reports/formal-v14/</code> 生成：σ20/c10 <strong>D=1.000</strong>，Jeffreys 95% <strong>[0.936, 0.994]</strong>；σ30/c5 <strong>D=0.9907</strong>，<strong>[0.923, 0.990]</strong>；窗口外/结算匹配均 0</li><li>2,256/2,256 有效、0 无效/缺失；A 校准 960/960（Wilson [0.996, 1.0]）；花费 1.966864 元</li><li>组合敏感性区间 [0.677,0.815] / [0.671,0.808]（每组合仅 3 次），池化区间窄</li><li>规则拟合 <strong>1,295/1,296（99.92%）</strong>；忽略成本 1,081/1,296；36 组合中 71/72 完全分离；唯一例外 plan-2123</li><li>解释：与结算储备规则一致；但固定项只有 100/0、波动固定 50，规则与“最大化概率”逐题同答，不能区分完整计算 vs 结构识别；D 到天花板，单一配置/无权重种子</li><li>下一步：独立复核 → 提交/标签 → STATUS → 双非平凡分布 + 新分布迁移；不是继续加样本</li></ul>
 <h3>2026-12-15 12:07 · 守护改为 pythonw 单实例</h3>
 <ul><li>自动启动 VBS / HKCU Run 改指向 <code>pythonw supervise_server.py</code>（60 秒 health，单实例）；实测杀服务后自动恢复</li><li>研究仓库/正式 run 无变化；formal-v14-01 仍待计分/提交</li><li>skill 2.0.1（仅运维/README；研究内容同 2.0.0）</li></ul>
 <h3>2026-12-15 11:58 · 大更新：v1.4 单模型正式采集完成</h3>
@@ -247,7 +247,7 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
       <h1>Skill 变更日志</h1>
 <blockquote>由每日巡检任务或人工维护。最新条目在最上面。只记录“仓库新变化、对 skill 的更新、当前进度要点”；不改写历史。</blockquote>
 <h2>2026-12-15 12:10 · 正式结果已计分（未提交/未独立复核）</h2>
-<ul><li><code>reports/formal-v14/</code> 生成：σ20/c10 <strong>D=1.000</strong>，Jeffreys 95% <strong>[0.936, 0.994]</strong>；σ30/c5 <strong>D=0.9907</strong>，<strong>[0.923, 0.990]</strong>；窗口外/结算匹配均 0</li><li>2,256/2,256 有效、0 无效/缺失；A 校准 960/960（Wilson [0.996, 1.0]）；实际花费 1.966864 元</li><li>组合敏感性区间 [0.677,0.815] / [0.671,0.808]（每组合仅 3 次），池化区间窄，报告要同时给</li><li>解释：与结算储备规则完全一致；但单一配置/单服务、未提交、未独立复核，数据整齐，先查材料/提示/解析/哈希</li><li>下一步：独立复核 → 提交/标签 → STATUS → 论文；skill 只转述，未独立复算</li></ul>
+<ul><li><code>reports/formal-v14/</code> 生成：σ20/c10 <strong>D=1.000</strong>，Jeffreys 95% <strong>[0.936, 0.994]</strong>；σ30/c5 <strong>D=0.9907</strong>，<strong>[0.923, 0.990]</strong>；窗口外/结算匹配均 0</li><li>2,256/2,256 有效、0 无效/缺失；A 校准 960/960（Wilson [0.996, 1.0]）；实际花费 1.966864 元</li><li>规则拟合 <strong>1,295/1,296（99.92%）</strong>；忽略成本 1,081/1,296；36 组合中 71/72 完全分离，唯一例外 plan-2123</li><li>组合敏感性区间 [0.677,0.815] / [0.671,0.808]（每组合仅 3 次），池化区间窄，报告要同时给</li><li>解释：与结算储备规则一致；但固定项只有 100%/0%、波动固定 50%，规则与“最大化达标概率”逐题同答，不能区分完整计算 vs 结构识别；D 到天花板、单一配置/无权重种子</li><li>下一步：独立复核 → 提交/标签 → STATUS → 双非平凡分布 + 新分布迁移；不是继续加样本</li></ul>
 <h2>2026-12-15 12:07 · 守护修复与 README 更新（skill 2.0.1）</h2>
 <ul><li>自动启动守护从 PowerShell 改为 <code>pythonw</code> 单实例 <code>supervise_server.py</code>（60 秒 <code>api/status.json</code>，掉线自动重启）；Startup VBS 与 HKCU Run 键同步指向 pythonw</li><li>实测：结束服务进程后 60 秒内自动拉起；VBS 重复触发只启动一个守护（PID 文件 + Windows OpenProcess 检查）</li><li>README 更新守护/安装说明；研究仓库无变化；formal-v14-01 仍待计分/提交</li><li>本条目只涉及运维，不改研究数据/结论</li></ul>
 <h2>2026-12-15 11:58 · 大更新：v1.4 单模型正式采集完成</h2>
@@ -290,7 +290,7 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
 <footer class="footer">
   <div class="wrap footer-inner">
     <span>CogSci 2027 · 能量预算 × LLM 风险选择 · 多 AI 协作 skill</span>
-    <span class="mono">v2.1.0 · 2026-12-15 12:10</span>
+    <span class="mono">v2.1.1 · 2026-12-15 12:13</span>
   </div>
 </footer>
 

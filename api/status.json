@@ -1,18 +1,18 @@
 {
   "skill": {
     "name": "cogsci-2027-energy-budget",
-    "version": "2.1.0",
-    "updated_at": "2026-12-15T12:10:00+08:00",
-    "built_at": "2026-12-15T12:11:37+08:00",
-    "content_sha256": "3dc7b99834222451e31434dcd302c2c1d990263eb87471888ef5a93dfbdbb781",
+    "version": "2.1.1",
+    "updated_at": "2026-12-15T12:13:00+08:00",
+    "built_at": "2026-12-15T12:13:25+08:00",
+    "content_sha256": "fb43edcfa3de8143e6247c5073e0ad7a0a728a2c8d5a1dfdc81c6271bea6bb5c",
     "files": {
-      "SKILL.md": "aed1d8cd21ebd095023d7147499edc1282b6bc7b23110d2cc3988b0d801cd1fb",
+      "SKILL.md": "52a435b5c12ad22a81af5c38543af2f6e501c8e214473c48b6c870e31a67268c",
       "README.md": "55b3954e278fd257998f454b840ead35caecb3f328afe44ffcdb3a87c2a988aa",
       "references/agent-brief.md": "efb5c6393076bf9ff52804b348dd89e39dd678be585ccb2a0f6057355b7d0cef",
-      "references/changelog.md": "812c6aa3cb1b77947b7d1751dcd58e6c78548d246c0913db52d2185d2141c7fc",
+      "references/changelog.md": "2459ac44f0f671cc817e8ea959e7baf7c1aa5780ec99ba2fad9d4585785120cf",
       "references/collaboration.md": "41620f1fc72275329afa0b91ed42be7427962ed8ef3f7cc90e872531375a07a9",
-      "references/experiment.md": "cd2c6725faa1dee538dcf42df7d8fe3d830e6549f6597bf789dbb1d24ad29c45",
-      "references/progress.md": "0241c1c7829fe0fb317b80591a17110dc5cc6e333730799831363e645a4a3624",
+      "references/experiment.md": "e1919af0e99b519949c8f430d2dea5ddfff9ed6411043091e59358e7864f7df1",
+      "references/progress.md": "3287c91a2c53f010bb05c8199caa68e4415dbd33857e1c3984511d252d04a12a",
       "references/project-map.md": "8b7f247343b76bb90dd54798b8b7a20d033137eb2c95bdf3b6741a44ae047797",
       "references/writing.md": "c45b38a77b002ed3a096f9b8dfd876376c55ff9b10e390b5870a68381bcb3b72"
     },
@@ -218,7 +218,7 @@
     "formal_calls": 2256,
     "formal_planned": 2256,
     "archived_calls": 5784,
-    "headline": "v1.4 单模型正式采集 2,256/2,256、0 技术错误、1.966864 元；计分 D=1.000 [0.936,0.994] 与 0.9907 [0.923,0.990]，窗口外/结算匹配 0、A 960/960。未提交、未独立复核。",
+    "headline": "v1.4 正式：D=1.000/0.9907，95% 区间下界 0.936/0.923；1,295/1,296 符合结算阈值规则；固定项只有 100/0、波动 50，无法区分完整计算与结构识别；未提交/未独立复核。",
     "blockers": [
       "正式结果未独立复核/未提交：数据整齐，先查材料/提示/解析/哈希",
       "正式费用 1.966864 元（3 元上限内），授权需确认",
@@ -291,7 +291,19 @@
           "correct": 960,
           "accuracy": 1.0
         },
-        "invalid": 0
+        "invalid": 0,
+        "rule_fit": {
+          "threshold": 1295,
+          "ignore_cost": 1081,
+          "total": 1296
+        },
+        "combos": {
+          "sigma20_full_separation": 36,
+          "sigma30_full_separation": 35,
+          "exception": "plan-2123"
+        },
+        "limitation": "固定项 100%/0%、波动固定 50%，规则与最大化达标概率逐题同答；D 到天花板；单一配置/无权重种子；未独立复核",
+        "next_design": "两个选项都有非平凡分布，且最优项不能由单一分支是否达标决定；加未参与设计的新分布迁移检验"
       }
     },
     "archived_historical": 3528
@@ -303,9 +315,9 @@
   "download": {
     "url": "skill.zip",
     "filename": "skill.zip",
-    "bytes": 56673,
-    "sha256": "a32e8731994d276da80d2685d7731a0db4fda52f8c22c3cd6fe48e8b88e88a93",
-    "version": "2.1.0",
+    "bytes": 58107,
+    "sha256": "a2540ddd5cb1fd96525bbf840ac4a07a4406af0bb99bf963a0a075bc01bab658",
+    "version": "2.1.1",
     "available": true
   },
   "docs": [
@@ -359,5 +371,5 @@
     }
   ],
   "health": "ok",
-  "generated_at": "2026-12-15T12:11:38+08:00"
+  "generated_at": "2026-12-15T12:13:25+08:00"
 }
