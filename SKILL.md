@@ -1,8 +1,8 @@
----
+﻿---
 name: cogsci-2027-energy-budget
 description: 参与 Tritonleo/cogsci-2027-energy-budget（CogSci 2027 能量预算 × LLM 风险选择）时的多 AI 协作规范、写作指南、项目地图与实时进度。任何 AI 在读写该项目、生成材料、跑模型、做分析、写报告或论文之前，先完整读取本 skill；它规定红线、文件所有权、分支与评审流程、代码/材料/统计/API 调用写法，以及当前做到哪一步。
-version: 2.0.1
-updated: 2026-12-15T12:07+08:00
+version: 2.1.0
+updated: 2026-12-15T12:10+08:00
 repo: git@github.com:Tritonleo/cogsci-2027-energy-budget.git
 visibility: private
 hosted: https://tritonleo.github.io/cogsci-2027-energy-budget-skill/
@@ -269,4 +269,5 @@ git config core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe"
 ---
 
 *本 skill 由 DSH 维护；版本/更新时间见 frontmatter 和网页 `/api/status.json`。*
+
 

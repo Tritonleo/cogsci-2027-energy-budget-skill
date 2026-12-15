@@ -3,10 +3,10 @@
     "name": "cogsci-2027-energy-budget",
     "version": "2.1.0",
     "updated_at": "2026-12-15T12:10:00+08:00",
-    "built_at": "2026-12-15T12:11:20+08:00",
-    "content_sha256": "cd5e939190be2b866c502d02cbc34a05f66d0e16fb3ce612d55b64458bdf6c50",
+    "built_at": "2026-12-15T12:11:37+08:00",
+    "content_sha256": "3dc7b99834222451e31434dcd302c2c1d990263eb87471888ef5a93dfbdbb781",
     "files": {
-      "SKILL.md": "bfdb0f74ed1f47db6643ccc6097de32fb08e7d5c5d83ba4d32630911148c1f2a",
+      "SKILL.md": "aed1d8cd21ebd095023d7147499edc1282b6bc7b23110d2cc3988b0d801cd1fb",
       "README.md": "55b3954e278fd257998f454b840ead35caecb3f328afe44ffcdb3a87c2a988aa",
       "references/agent-brief.md": "efb5c6393076bf9ff52804b348dd89e39dd678be585ccb2a0f6057355b7d0cef",
       "references/changelog.md": "812c6aa3cb1b77947b7d1751dcd58e6c78548d246c0913db52d2185d2141c7fc",
@@ -303,8 +303,8 @@
   "download": {
     "url": "skill.zip",
     "filename": "skill.zip",
-    "bytes": 56667,
-    "sha256": "af8025510cd6de2ec3fd8b3c47a75b68ea2cc8cc6ecb945d1604942352df3fee",
+    "bytes": 56673,
+    "sha256": "a32e8731994d276da80d2685d7731a0db4fda52f8c22c3cd6fe48e8b88e88a93",
     "version": "2.1.0",
     "available": true
   },
@@ -359,5 +359,5 @@
     }
   ],
   "health": "ok",
-  "generated_at": "2026-12-15T12:11:21+08:00"
+  "generated_at": "2026-12-15T12:11:38+08:00"
 }
