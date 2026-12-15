@@ -26,6 +26,8 @@
     <div class="doc-panel" style="max-height:none;margin-top:18px">
       <h1>Skill 变更日志</h1>
 <blockquote>由每日巡检任务或人工维护。最新条目在最上面。只记录“仓库新变化、对 skill 的更新、当前进度要点”；不改写历史。</blockquote>
+<h2>2026-12-15 12:10 · 正式结果已计分（未提交/未独立复核）</h2>
+<ul><li><code>reports/formal-v14/</code> 生成：σ20/c10 <strong>D=1.000</strong>，Jeffreys 95% <strong>[0.936, 0.994]</strong>；σ30/c5 <strong>D=0.9907</strong>，<strong>[0.923, 0.990]</strong>；窗口外/结算匹配均 0</li><li>2,256/2,256 有效、0 无效/缺失；A 校准 960/960（Wilson [0.996, 1.0]）；实际花费 1.966864 元</li><li>组合敏感性区间 [0.677,0.815] / [0.671,0.808]（每组合仅 3 次），池化区间窄，报告要同时给</li><li>解释：与结算储备规则完全一致；但单一配置/单服务、未提交、未独立复核，数据整齐，先查材料/提示/解析/哈希</li><li>下一步：独立复核 → 提交/标签 → STATUS → 论文；skill 只转述，未独立复算</li></ul>
 <h2>2026-12-15 12:07 · 守护修复与 README 更新（skill 2.0.1）</h2>
 <ul><li>自动启动守护从 PowerShell 改为 <code>pythonw</code> 单实例 <code>supervise_server.py</code>（60 秒 <code>/health</code>，掉线自动重启）；Startup VBS 与 HKCU Run 键同步指向 pythonw</li><li>实测：结束服务进程后 60 秒内自动拉起；VBS 重复触发只启动一个守护（PID 文件 + Windows OpenProcess 检查）</li><li>README 更新守护/安装说明；研究仓库无变化；formal-v14-01 仍待计分/提交</li><li>本条目只涉及运维，不改研究数据/结论</li></ul>
 <h2>2026-12-15 11:58 · 大更新：v1.4 单模型正式采集完成</h2>

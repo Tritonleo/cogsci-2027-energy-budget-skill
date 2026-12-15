@@ -1,18 +1,18 @@
 {
   "skill": {
     "name": "cogsci-2027-energy-budget",
-    "version": "2.0.1",
-    "updated_at": "2026-12-15T12:07:00+08:00",
-    "built_at": "2026-12-15T12:09:10+08:00",
-    "content_sha256": "cddd132086df71de8154c8dc428da1e5c98d67f0e06f76262dadc384fcf497ad",
+    "version": "2.1.0",
+    "updated_at": "2026-12-15T12:10:00+08:00",
+    "built_at": "2026-12-15T12:11:20+08:00",
+    "content_sha256": "cd5e939190be2b866c502d02cbc34a05f66d0e16fb3ce612d55b64458bdf6c50",
     "files": {
-      "SKILL.md": "cc33200dd7202d00d6b77380447c5ab2a3f014ca65bf14e89ce0c5756cbdd7ef",
+      "SKILL.md": "bfdb0f74ed1f47db6643ccc6097de32fb08e7d5c5d83ba4d32630911148c1f2a",
       "README.md": "55b3954e278fd257998f454b840ead35caecb3f328afe44ffcdb3a87c2a988aa",
       "references/agent-brief.md": "efb5c6393076bf9ff52804b348dd89e39dd678be585ccb2a0f6057355b7d0cef",
-      "references/changelog.md": "0522c5b937f9de865a15ea2fc6029efef91912ff3a54ea0d182613c81324828b",
+      "references/changelog.md": "812c6aa3cb1b77947b7d1751dcd58e6c78548d246c0913db52d2185d2141c7fc",
       "references/collaboration.md": "41620f1fc72275329afa0b91ed42be7427962ed8ef3f7cc90e872531375a07a9",
-      "references/experiment.md": "9d1e9e37377818ddaa544c23c346401c23c6524f9014792b504b213d2dd38626",
-      "references/progress.md": "88f3f273c0a55a7d856bcfd84c9ad096d84c37e4be14fb815e61f3d6ebb4a560",
+      "references/experiment.md": "cd2c6725faa1dee538dcf42df7d8fe3d830e6549f6597bf789dbb1d24ad29c45",
+      "references/progress.md": "0241c1c7829fe0fb317b80591a17110dc5cc6e333730799831363e645a4a3624",
       "references/project-map.md": "8b7f247343b76bb90dd54798b8b7a20d033137eb2c95bdf3b6741a44ae047797",
       "references/writing.md": "c45b38a77b002ed3a096f9b8dfd876376c55ff9b10e390b5870a68381bcb3b72"
     },
@@ -214,24 +214,24 @@
     }
   },
   "progress": {
-    "stage": "v1.4 单模型正式采集完成（待计分/复核/提交）",
+    "stage": "v1.4 正式采集与计分完成，待独立复核/提交",
     "formal_calls": 2256,
     "formal_planned": 2256,
     "archived_calls": 5784,
-    "headline": "v1.3 三模型正式停止；仅 DeepSeek Flash 低强度思考通过资格；v1.4 单模型正式采集 2,256/2,256 已完成，0 技术错误，花费 1.966864 元，尚未计分/提交。",
+    "headline": "v1.4 单模型正式采集 2,256/2,256、0 技术错误、1.966864 元；计分 D=1.000 [0.936,0.994] 与 0.9907 [0.923,0.990]，窗口外/结算匹配 0、A 960/960。未提交、未独立复核。",
     "blockers": [
-      "formal-v14-01 已采集完，但未计分/未提交/未打标签",
+      "正式结果未独立复核/未提交：数据整齐，先查材料/提示/解析/哈希",
       "正式费用 1.966864 元（3 元上限内），授权需确认",
       "API key 出现在进程命令行，需轮换",
       "v1.4 未公开预注册；STATUS 未写入正式结果",
       "服务返回 deepseek-flash 可能存在别名/切版"
     ],
     "next": [
-      "run owner 计分 formal-v14-01 并核对费用/版本",
-      "独立复核 D/区间/窗口外/结算匹配/边界/缺失",
+      "独立复核正式结果并检查泄漏/确定性作答",
+      "复核后提交 + 正式结果标签",
       "更新 docs/STATUS.md 与 interesting_findings",
-      "提交 + 正式结果标签 + backup",
-      "轮换 API key；后续从密钥服务读取"
+      "轮换 API key；后续从密钥服务读取",
+      "六页初稿、AI 声明、投稿"
     ],
     "parallel_work": {
       "branch": "experiment/threshold-pilot-01",
@@ -247,7 +247,7 @@
     ],
     "formal": {
       "run_id": "formal-v14-01",
-      "status": "complete",
+      "status": "scored_uncommitted",
       "calls": 2256,
       "planned": 2256,
       "technical_errors": 0,
@@ -257,8 +257,42 @@
       "ended_at": "2026-12-15T11:53:33+08:00",
       "source_commit": "d7e99a0",
       "responses_sha256": "fa9c17172775d00315765f6aa66f20ccf02b3c3f86a88098dcef1ee4b17a9ee8",
-      "report": null,
-      "committed": false
+      "report": "reports/formal-v14",
+      "committed": false,
+      "result": {
+        "sigma20_c10": {
+          "D": 1.0,
+          "jeffreys95": [
+            0.936384,
+            0.994342
+          ],
+          "sensitivity95": [
+            0.67675,
+            0.814592
+          ],
+          "outside_D": 0.0,
+          "settlement_matched_D": 0.0
+        },
+        "sigma30_c5": {
+          "D": 0.990741,
+          "jeffreys95": [
+            0.923112,
+            0.989944
+          ],
+          "sensitivity95": [
+            0.67122,
+            0.808443
+          ],
+          "outside_D": 0.0,
+          "settlement_matched_D": 0.0
+        },
+        "calibration": {
+          "trials": 960,
+          "correct": 960,
+          "accuracy": 1.0
+        },
+        "invalid": 0
+      }
     },
     "archived_historical": 3528
   },
@@ -269,9 +303,9 @@
   "download": {
     "url": "skill.zip",
     "filename": "skill.zip",
-    "bytes": 54994,
-    "sha256": "76a8cdd3c705f8498ed83c47982e6202adb73042c49f100ae60da0a774fa8e4c",
-    "version": "2.0.1",
+    "bytes": 56667,
+    "sha256": "af8025510cd6de2ec3fd8b3c47a75b68ea2cc8cc6ecb945d1604942352df3fee",
+    "version": "2.1.0",
     "available": true
   },
   "docs": [
@@ -325,5 +359,5 @@
     }
   ],
   "health": "ok",
-  "generated_at": "2026-12-15T12:09:11+08:00"
+  "generated_at": "2026-12-15T12:11:21+08:00"
 }
