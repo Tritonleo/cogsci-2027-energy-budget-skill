@@ -1,20 +1,20 @@
 {
   "skill": {
     "name": "cogsci-2027-energy-budget",
-    "version": "2.2.0",
-    "updated_at": "2026-12-15T12:20:00+08:00",
-    "built_at": "2026-12-15T12:19:05+08:00",
-    "content_sha256": "e89db7478db258f33767eb62e4c84243068484574bc826a0dcd8de3e7d0d4920",
+    "version": "3.0.0",
+    "updated_at": "2026-12-17T11:50:00+08:00",
+    "built_at": "2026-12-17T11:44:37+08:00",
+    "content_sha256": "2380c998c2c05d1d02d9b970df1221a8b43588098e02784918029d062407bb85",
     "files": {
-      "SKILL.md": "f7d40351542b546d5f1942bf472e1cf80b15af36dc4d6ccf3f6157ca4640c7bd",
-      "README.md": "133313e2cd176eb31eb58845cdaa01deb904d92cf25f2d78cd7431ad3c690707",
-      "references/agent-brief.md": "efb5c6393076bf9ff52804b348dd89e39dd678be585ccb2a0f6057355b7d0cef",
-      "references/changelog.md": "74df77d05b2700489c5cf8342398baacb822665d9afaae0889f742a309928ad1",
-      "references/collaboration.md": "41620f1fc72275329afa0b91ed42be7427962ed8ef3f7cc90e872531375a07a9",
-      "references/experiment.md": "f70a7267a1dbc444c650dec1e04ec48a1af5b1e9e101ba8162b6875ce7692d34",
-      "references/progress.md": "7f41caf5c5f1cf20ea9f46a2b23b2f2fa9398f5c7e74eac6f65d47e59e22fc5b",
-      "references/project-map.md": "de0b92991fefe5f2d2447db5887248b7a18aa88920597c2babaa27ee162608d4",
-      "references/writing.md": "c45b38a77b002ed3a096f9b8dfd876376c55ff9b10e390b5870a68381bcb3b72"
+      "SKILL.md": "81a7f06169aba150761cb2cad8b1dd9bdbf223847dfe4428a292ab4b0bdda742",
+      "README.md": "fad633deabfe3ae891df81b756953286d2873b19717bf3e9709c175adfd3ce85",
+      "references/agent-brief.md": "c88b84a85fc7b86905c65198e46db435a73cb41bd497e07658011767f74f1966",
+      "references/changelog.md": "8eb41152fc5d8c1e45aa719b40ec272e4b08dbb42e42d612f8ee60bf602e324d",
+      "references/collaboration.md": "71e8b7572b693a2acf4870bdf8a4d5740a50aedb419dc64002a2e3ac842459aa",
+      "references/experiment.md": "ba88f0cce9170ec0ccdb7dc1514e3c6ef8228c08bfd27e935f24ee89b4dc0d90",
+      "references/progress.md": "d8b00a379c7c30e9a4feba741e85fbec895760a56c061fc6f504fc94b1b96d7a",
+      "references/project-map.md": "7548caf6d0d07ca13e939da110e7aee30a10ae54d2b13a4d5fb9d684cf1b7847",
+      "references/writing.md": "9f802e9a7998628eb63fb0bc02f67d88f0065365599f4df6181ca5ed9500b2d1"
     },
     "hosted": {
       "pages": "https://tritonleo.github.io/cogsci-2027-energy-budget-skill/",
@@ -26,298 +26,267 @@
     "name": "Tritonleo/cogsci-2027-energy-budget",
     "path": "..\\cogsci-repo",
     "branch": "main",
-    "head": "d7e99a0ecf66358d85e122c2bfc5a6859383deef",
-    "head_short": "d7e99a0",
-    "head_date": "2026-12-15T11:28:51+08:00",
-    "last_commit": "68af43b811a72b6d8bc2598c711dd0e8b21d2409",
-    "last_checked_at": "2026-12-15T11:58:00+08:00",
-    "commits": 83,
-    "tags": 62,
-    "tracked_files": 405,
-    "head_subject": "Record the new progress site and on-request access convention in project memory",
+    "head": "44d177351a949ece84ed010ccfe1b26efc232ff5",
+    "head_short": "44d1773",
+    "head_date": "2026-12-16T16:31:50+08:00",
+    "last_commit": "44d177351a949ece84ed010ccfe1b26efc232ff5",
+    "last_checked_at": "2026-12-17T11:29:24+08:00",
+    "commits": 121,
+    "tags": 94,
+    "tracked_files": 581,
+    "head_subject": "合并 v2 试点与 DS-F 人类选择预测实验及复核 (#3)",
     "local_branch": "agent/lead/v14-flash-20261215",
-    "local_head": "65ea1821d1365fde7eb240a5eb08c21a55a4371b",
-    "main_subject": "Record the new progress site and on-request access convention in project memory",
+    "local_head": "dac201b068a64ed75221c67506cdf61a6330461a",
+    "main_subject": "合并 v2 试点、DS-F 自选预测实验及提案 (#3)",
     "branches": {
-      "main": "d7e99a0ecf66358d85e122c2bfc5a6859383deef",
-      "agent/lead/v14-flash-20261215": "65ea1821d1365fde7eb240a5eb08c21a55a4371b",
+      "main": "44d177351a949ece84ed010ccfe1b26efc232ff5",
+      "agent/lead/v14-flash-20261215": "dac201b068a64ed75221c67506cdf61a6330461a",
+      "formal-v1.4-flash-low": "b0ba089",
+      "codex/dsf-human-choice-20261216": "0c482aa",
+      "codex/threshold-choice-diagnostics": "cf6cd26",
       "experiment/threshold-pilot-01": "a3bc3b8",
-      "codex/threshold-choice-diagnostics": "cf6cd26"
+      "proposal/decision-strategies-v2": "0fc72a8",
+      "proposal/risk-forecast-v3": "f78772a",
+      "pilot/forecast-v3-01": "e5c69f2",
+      "pilot/forecast-v3-02": "8c4d16a"
     },
     "dirty_local": false,
     "last_check_summary": {
-      "checked_at": "2026-12-15T11:28:40+08:00",
-      "new_commit_count": 56,
-      "high_signal_files": [
-        "AGENTS.md",
-        "README.md",
-        "config/ability_headers.sha256",
-        "config/ability_weights.json",
-        "docs/STATUS.md",
-        "docs/ability_plan.md",
-        "docs/count_reversal_plan.md",
-        "docs/final_check_plan.md",
-        "docs/flash_low_addendum.md",
-        "docs/goal_switch_addendum.md",
-        "docs/goal_switch_plan.md",
-        "docs/interesting_findings.md",
-        "docs/placement_plan.md",
-        "docs/protocol_v1.4_candidate.md",
-        "docs/retest_extensions.md",
-        "docs/transfer_plan.md",
-        "experiments/threshold_choice/.gitattributes",
-        "experiments/threshold_choice/README.md",
-        "experiments/threshold_choice/analyze_pilot.py",
-        "experiments/threshold_choice/audit.txt",
-        "experiments/threshold_choice/check.txt",
-        "experiments/threshold_choice/design.md",
-        "experiments/threshold_choice/diagnostics.py",
-        "experiments/threshold_choice/materials/base_agent.jsonl",
-        "experiments/threshold_choice/materials/base_device.jsonl",
-        "experiments/threshold_choice/materials/base_energy.jsonl",
-        "experiments/threshold_choice/materials/base_key.csv",
-        "experiments/threshold_choice/materials/given_agent.jsonl",
-        "experiments/threshold_choice/materials/given_device.jsonl",
-        "experiments/threshold_choice/materials/given_energy.jsonl",
-        "experiments/threshold_choice/materials/given_key.csv",
-        "experiments/threshold_choice/recompute_energy.py",
-        "experiments/threshold_choice/run_pilot.py",
-        "experiments/threshold_choice/selftest.py",
-        "reports/ability-v1/README.md",
-        "reports/ability-v1/by_answer.csv",
-        "reports/ability-v1/format.csv",
-        "reports/ability-v1/items.csv",
-        "reports/ability-v1/leading_judgment.csv",
-        "reports/ability-v1/pairs.csv",
-        "reports/ability-v1/screen.png",
-        "reports/ability-v1/stability.csv",
-        "reports/ability-v1/summary.csv",
-        "reports/final-check/README.md",
-        "reports/final-check/all_check.csv",
-        "reports/final-check/all_eligibility.csv",
-        "reports/final-check/all_screen.csv",
-        "reports/final-check/all_usage.csv",
-        "reports/final-check/boards.csv",
-        "reports/final-check/check_items.csv",
-        "reports/final-check/check_summary.csv",
-        "reports/final-check/cost_pairs.csv",
-        "reports/final-check/eligibility.csv",
-        "reports/final-check/flash-low/boards.csv",
-        "reports/final-check/flash-low/check_items.csv",
-        "reports/final-check/flash-low/check_summary.csv",
-        "reports/final-check/flash-low/cost_pairs.csv",
-        "reports/final-check/flash-low/eligibility.csv",
-        "reports/final-check/flash-low/screen_items.csv",
-        "reports/final-check/flash-low/screen_pairs.csv",
-        "reports/final-check/flash-low/screen_summary.csv",
-        "reports/final-check/flash-low/technical_items.csv",
-        "reports/final-check/flash-low/technical_summary.csv",
-        "reports/final-check/flash-low/usage.csv",
-        "reports/final-check/formal_cost_estimate.csv",
-        "reports/final-check/paired_costs.csv",
-        "reports/final-check/probabilities.csv",
-        "reports/final-check/screen_items.csv",
-        "reports/final-check/screen_pairs.csv",
-        "reports/final-check/screen_summary.csv",
-        "reports/final-check/single_model_sensitivity.csv",
-        "reports/final-check/usage.csv",
-        "reports/goal-switch/README.md",
-        "reports/goal-switch/accuracy.csv",
-        "reports/goal-switch/blue_pairs.csv",
-        "reports/goal-switch/blue_summary.csv",
-        "reports/goal-switch/boards.csv",
-        "reports/goal-switch/by_word.csv",
-        "reports/goal-switch/contrasts.csv",
-        "reports/goal-switch/items.csv",
-        "reports/goal-switch/paired.png",
-        "reports/goal-switch/pairs.csv",
-        "reports/goal-switch/prediction_hits.csv",
-        "reports/goal-switch/reversal_boards.csv",
-        "reports/goal-switch/reversal_items.csv",
-        "reports/goal-switch/reversal_summary.csv",
-        "reports/goal-switch/rule_and_numbers.csv",
-        "reports/number-probe/consistency.csv",
-        "reports/number-probe/items.csv",
-        "reports/number-probe/summary.csv",
-        "reports/placement/items.csv",
-        "reports/placement/placement.png",
-        "reports/placement/summary.csv",
-        "reports/retest-windows/1.5B/arithmetic_pairs.csv",
-        "reports/retest-windows/1.5B/scored.csv",
-        "reports/retest-windows/3B/arithmetic_pairs.csv",
-        "reports/retest-windows/3B/scored.csv",
-        "reports/retest-windows/7B/arithmetic_pairs.csv",
-        "reports/retest-windows/7B/scored.csv",
-        "reports/retest-windows/README.md",
-        "reports/retest-windows/arithmetic.csv",
-        "reports/retest-windows/choice.csv",
-        "reports/retest-windows/decision.json",
-        "reports/retest-windows/platform_pairs.csv",
-        "reports/retest/7B/arithmetic_pairs.csv",
-        "reports/retest/7B/scored.csv",
-        "reports/retest/README.md",
-        "reports/retest/arithmetic.csv",
-        "reports/retest/choice.csv",
-        "reports/retest/content_by_state.csv",
-        "reports/retest/cue_changes.csv",
-        "reports/retest/cue_conflicts.csv",
-        "reports/retest/cue_predictions.csv",
-        "reports/retest/decision.json",
-        "reports/retest/retest.png",
-        "reports/threshold-pilot-01/README.md",
-        "reports/threshold-pilot-01/components.csv",
-        "reports/threshold-pilot-01/recount.csv",
-        "reports/threshold-pilot-01/states.csv",
-        "reports/threshold-pilot-01/summary.csv",
-        "reports/transfer/README.md",
-        "reports/transfer/changes.csv",
-        "reports/transfer/choices.csv",
-        "reports/transfer/cost_pairs.csv",
-        "reports/transfer/counts.csv",
-        "reports/transfer/directions.csv",
-        "reports/transfer/items.csv",
-        "reports/transfer/states.csv",
-        "reports/transfer/transfer.png",
-        "src/ability/audit_tokens.cpp",
-        "src/ability/batch.cpp",
-        "src/ability_diagnostics.py",
-        "src/ability_run.py",
-        "src/ability_score.py",
-        "src/ability_screen.py",
-        "src/count_reversal.py",
-        "src/deepseek_qualify.py",
-        "src/final_check.py",
-        "src/flash_design_check.py",
-        "src/flash_low.py",
-        "src/goal_switch.py",
-        "src/goal_switch_followup.py",
-        "src/goal_word_counts.py",
-        "src/local_final_check.py",
-        "src/number_probe.py",
-        "src/placement.py",
-        "src/placement_chart.py",
-        "src/plot_ability.py",
-        "src/plot_goal_switch.py",
-        "src/qualification_scoring.py",
-        "src/reconcile_runs.py",
-        "src/report_flash_low.py",
-        "src/report_qualification.py",
-        "src/retest_win.py",
-        "src/reversal_boards.py",
-        "src/score_count_reversal.py",
-        "src/score_goal_switch.py",
-        "src/score_placement.py",
-        "src/score_transfer.py",
-        "src/transfer.py",
-        "src/transfer_chart.py",
-        "src/transfer_pairs.py"
-      ]
+      "checked_at": "2026-12-17T11:29:24+08:00",
+      "new_commit_count": 140,
+      "main": "44d1773",
+      "main_subject": "合并 v2 试点、DS-F 自选预测实验及提案 (#3)",
+      "note": "两批正式（A formal-v1.4/formal-01、B formal-v14-01）均已合并 main；Caraco-01、v2 试点、DS-F 人类预测完成；forecast-v3 与 R1 网关在未合并分支"
     },
-    "local_ahead": 2
+    "local_ahead": 1,
+    "unmerged_branches": [
+      "agent/lead/v14-flash-20261215",
+      "proposal/risk-forecast-v3",
+      "pilot/forecast-v3-01",
+      "pilot/forecast-v3-02"
+    ]
   },
   "progress": {
-    "stage": "v1.4 正式结果已提交 feature branch（未合并 main，待独立复核）",
-    "formal_calls": 2256,
-    "formal_planned": 2256,
-    "archived_calls": 5784,
-    "headline": "正式分支 65ea182（main+2，已推送，未合并）：2,256/2,256、D=1.000/0.9907、1,295/1,296 规则拟合；固定项 100/0、波动 50，不能区分完整计算与结构识别；未独立复核。",
+    "stage": "共同成本正式实验 A/B 两批已完成并合并 main；主线转入机制解释与测量有效性；方向待用户拍板，新采集未授权",
+    "formal_calls": 4512,
+    "formal_planned": 4512,
+    "archived_calls": 8829,
+    "headline": "正式两批各 2,256 次：D=1.000/1.000（A）与 1.000/0.990741（B），唯一差异 plan-2123，合计估算 3.926888 元；Caraco-01、v2 试点、DS-F 人类预测完成；forecast-v3 与 R1 在未合并分支；判据缺陷（Wilson n=20 不可达）；新费用估算合计约 13.40 元",
     "blockers": [
-      "正式结果在 feature branch，未合并 main/未独立复核",
-      "正式费用 1.966864 元（3 元内），授权需确认",
-      "API key 曾出现在命令行，需轮换",
-      "v1.4 未预注册；main STATUS 未更新",
-      "服务别名/切版风险"
+      "方向未决：加难/泛化复制、机制对照、还是换 forecast-v3 主线；需用户拍板",
+      "费用授权口径：正式 A/B 合计 3.926888 元，各设 3 元上限未共用计数器",
+      "凭据轮换未确认（v2-01 原文明确；DS-F、forecast-v3、正式 B 也涉及临时凭据）",
+      "判据缺陷：逐点 Wilson 下界 0.85 在 n=20 不可达，需先冻结新判据",
+      "未合并分支不能算成果：forecast-v3 ×3、R1 的 dac201b",
+      "STATUS 过时表述：pilot-v2-02 段“未合并主线”、protocol_v2_proposal 文件头“只在提案分支评审”",
+      "人类基准不可用：W&D 公开表 27 人 vs 论文 43 人，逐题框架差分半相关中位数 0.0085",
+      "环境：默认 Python 缺 numpy/scipy/matplotlib；Windows check.py 会重写设计文件"
     ],
     "next": [
-      "独立复核并检查泄漏/确定性作答",
-      "合并 main/更新 main STATUS",
-      "双非平凡分布 + 新分布迁移",
-      "轮换 API key",
-      "六页初稿/投稿"
+      "请用户拍板方向（A 机制加难双波动 / B forecast-v3 32 题小试 / C v2 问法诊断 64 次 / D 暂缓加样本）",
+      "先冻结新判据并确认凭据轮换",
+      "lead 清理 STATUS 过时表述，合并或关闭未合并分支",
+      "六页初稿、AI 声明、PCS 账号、投稿 2027-02-01 UTC-11"
     ],
     "parallel_work": {
-      "branch": "experiment/threshold-pilot-01",
-      "head": "a3bc3b8",
-      "merged": true,
-      "note": "threshold_choice 两分支已合入 main；pilot/transfer 结果见 reports"
+      "unmerged": {
+        "agent/lead/v14-flash-20261215": "dac201b：R1 网关 72 次试筛（未过），新增 r1-maas 报告/数据/脚本",
+        "proposal/risk-forecast-v3": "f78772a：forecast-v3 提案（≈1,600 次 ≈124.54 元未授权）",
+        "pilot/forecast-v3-01": "e5c69f2：32 次试点（0.744932 元）",
+        "pilot/forecast-v3-02": "8c4d16a：32 次试点（1.212204 元）"
+      },
+      "merged_recently": {
+        "formal-v1.4-flash-low": "b0ba089：A 批正式",
+        "codex/dsf-human-choice-20261216": "0c482aa：DS-F 人类预测",
+        "proposal/decision-strategies-v2": "0fc72a8：提案 v2（待评审）"
+      }
     },
     "decisions": [
-      "v1.3 三模型正式停止（0/6,768），不再启动",
-      "仅 DeepSeek Flash 低强度思考通过资格；v1.4 单模型 2,256 次",
-      "正式采集已完成；不得按方向改材料或补采行为答案",
-      "未预注册；正式结果需在 STATUS 说明顺序与限制"
+      "v1.3 三模型正式采集停止（0/6,768），转入能力筛查与单模型方案",
+      "共同成本正式 A/B 两批分别报告；不当独立被试、不合并成新情境",
+      "Caraco 第 01 轮六配置先全部归档再统一分析；判分与事后放宽解析分开",
+      "v2 高强度截断超事前上限 → 正式采集暂停；试点不并入正式",
+      "DS-F 自选与人群预测分开评估；人类基准只用报价级对照",
+      "forecast-v3 正式预算未批前不启动；未合并分支需先合并或隔离"
     ],
     "formal": {
-      "run_id": "formal-v14-01",
-      "status": "committed_feature_branch",
-      "calls": 2256,
-      "planned": 2256,
-      "technical_errors": 0,
-      "spent_cny": 1.966864,
-      "budget_cny": 3.0,
-      "started_at": "2026-12-15T11:38:33+08:00",
-      "ended_at": "2026-12-15T11:53:33+08:00",
-      "source_commit": "d7e99a0",
-      "responses_sha256": "fa9c17172775d00315765f6aa66f20ccf02b3c3f86a88098dcef1ee4b17a9ee8",
-      "report": "reports/formal-v14",
-      "committed": true,
-      "result": {
-        "sigma20_c10": {
-          "D": 1.0,
-          "jeffreys95": [
-            0.935591,
-            0.994256
+      "status": "complete_merged",
+      "merged": true,
+      "approved_cny_each": 3.0,
+      "shared_counter": false,
+      "batches": {
+        "A": {
+          "run_id": "formal-v1.4/formal-01",
+          "results": "results/formal-v1.4/formal-01/",
+          "report": "reports/formal-v1.4/formal-01/",
+          "tags": [
+            "formal-plan-v1.4",
+            "formal-data-v1.4-01"
           ],
-          "sensitivity95": [
-            0.67675,
-            0.814592
+          "commit": "b0ba089",
+          "branch": "formal-v1.4-flash-low",
+          "calls": 2256,
+          "invalid": 0,
+          "technical": 0,
+          "spent_cny": 1.960024,
+          "D": {
+            "sigma20_c10": 1.0,
+            "sigma30_c5": 1.0
+          },
+          "jeffreys95": {
+            "sigma20_c10": [
+              0.9363,
+              0.9944
+            ],
+            "sigma30_c5": [
+              0.9367,
+              0.9944
+            ]
+          },
+          "calibration": {
+            "trials": 960,
+            "correct": 960
+          },
+          "wilson_point_lower_ge_085": "0/48（n=20 时数学上不可达，20/20=0.8389）",
+          "seed": 2026121504
+        },
+        "B": {
+          "run_id": "formal-v14-01",
+          "results": "results/formal-v14-01/",
+          "report": "reports/formal-v14/",
+          "tags": [
+            "formal-v14-plan-v1",
+            "formal-v14-data-v1",
+            "formal-v14-results-v1"
           ],
-          "outside_D": 0.0,
-          "settlement_matched_D": 0.0
-        },
-        "sigma30_c5": {
-          "D": 0.990741,
-          "jeffreys95": [
-            0.923449,
-            0.990004
-          ],
-          "sensitivity95": [
-            0.67122,
-            0.808443
-          ],
-          "outside_D": 0.0,
-          "settlement_matched_D": 0.0
-        },
-        "calibration": {
-          "trials": 960,
-          "correct": 960,
-          "accuracy": 1.0
-        },
-        "invalid": 0,
-        "rule_fit": {
-          "threshold": 1295,
-          "ignore_cost": 1081,
-          "total": 1296
-        },
-        "combos": {
-          "sigma20_full_separation": 36,
-          "sigma30_full_separation": 35,
-          "exception": "plan-2123"
-        },
-        "limitation": "固定项 100%/0%、波动固定 50%，规则与最大化达标概率逐题同答；D 到天花板；单一配置/无权重种子；未独立复核",
-        "next_design": "两个选项都有非平凡分布，且最优项不能由单一分支是否达标决定；加未参与设计的新分布迁移检验"
+          "commit": "65ea182",
+          "branch": "agent/lead/v14-flash-20261215",
+          "calls": 2256,
+          "invalid": 0,
+          "technical": 0,
+          "spent_cny": 1.966864,
+          "D": {
+            "sigma20_c10": 1.0,
+            "sigma30_c5": 0.990741
+          },
+          "jeffreys95": {
+            "sigma20_c10": [
+              0.935591,
+              0.994256
+            ],
+            "sigma30_c5": [
+              0.923449,
+              0.990004
+            ]
+          },
+          "calibration": {
+            "trials": 960,
+            "correct": 960
+          },
+          "rule_fit": {
+            "threshold": 1295,
+            "ignore_cost": 1081,
+            "total": 1296
+          },
+          "only_difference": "plan-2123",
+          "materials_sha256": "b4a8e1bd…",
+          "responses_sha256": "fa9c1717…"
+        }
       },
-      "pushed": true,
-      "merged": false,
-      "commit": "65ea1821d1365fde7eb240a5eb08c21a55a4371b",
-      "branch": "agent/lead/v14-flash-20261215",
-      "tags": [
-        "formal-v14-plan-v1",
-        "formal-v14-data-v1",
-        "formal-v14-results-v1"
-      ]
+      "combined_cost_cny": 3.926888,
+      "combined_response_ids_unique": 4512,
+      "limitation": "固定项成功率仅 100%/0%、波动项恒 50%，阈值规则与最大化达标概率逐题同答；D 到天花板；单一配置、无权重哈希/种子；两批不合并当独立被试"
     },
-    "archived_historical": 3528
+    "archived_historical": 3528,
+    "archived_calls_main": 8693,
+    "archived_calls_unmerged": 136,
+    "new_api_calls_since_1215": {
+      "main": 5165,
+      "unmerged": 136,
+      "total": 5301
+    },
+    "estimated_cost_cny": {
+      "historical_api": 0.348332,
+      "formal_a": 1.960024,
+      "formal_b": 1.966864,
+      "caraco_01_flash": 0.080824,
+      "pilot_v2_01": 0.361612,
+      "pilot_v2_02": 1.99888,
+      "pilot_v2_03": 0.16952,
+      "dsf_human_01": 3.86028,
+      "v3_maas": 0.065768,
+      "main_new_subtotal": 10.463772,
+      "forecast_v3_pilot01": 0.744932,
+      "forecast_v3_pilot02": 1.212204,
+      "r1_maas": 0.9814,
+      "unmerged_subtotal": 2.938536,
+      "total_new_estimate": 13.402308,
+      "note": "均按官方高峰价与返回 usage 估算，未读平台账单；正式 A/B 各设 3 元上限、未共用计数器"
+    },
+    "other_lines": {
+      "caraco_01": {
+        "status": "complete_merged",
+        "calls": 672,
+        "flash_api_calls": 112,
+        "local_generations": 560,
+        "cost_cny": 0.080824,
+        "approved_cny": 5.0,
+        "tags": [
+          "caraco-01-plan",
+          "caraco-01-data",
+          "caraco-01-results"
+        ],
+        "headline": "仅 Flash 低思考反转（储备 32/32、门槛 16/16；觅食/积分各 16/16 vs 0/16）；判达标 96/96"
+      },
+      "pilot_v2": {
+        "status": "complete_merged_hold",
+        "calls": 309,
+        "cost_cny": 2.530012,
+        "detail": "01:180/0.361612；02:128/1.998880；03:1/0.169520；截断由输出上限造成（Q06 21,154 推理 token、192.849s）"
+      },
+      "dsf_human_01": {
+        "status": "complete_merged_audited",
+        "calls": 160,
+        "cost_cny": 3.86028,
+        "approved_cny": 30.0,
+        "headline": "预测 MAE 12.59→10.18；同序改选 6/8→7/8；逐报价方向仅 1/4 与人类一致；有独立复核"
+      },
+      "proposal_v2": {
+        "status": "in_main_pending_review",
+        "planned_calls": 5592,
+        "cost_estimate_cny": [
+          9.51,
+          25.16
+        ],
+        "reserve_upper_cny": 108.8
+      },
+      "forecast_v3": {
+        "status": "unmerged",
+        "branches": [
+          "proposal/risk-forecast-v3",
+          "pilot/forecast-v3-01",
+          "pilot/forecast-v3-02"
+        ],
+        "calls": 64,
+        "cost_cny": 1.957136,
+        "proposal_planned_calls": 1600,
+        "proposal_cost_estimate_cny": 124.54,
+        "headline": "32/32 完整；16 个自由估计全部等于“某旧行+均值差”（10 命中互补行）；换序 0/16 倒数第二行"
+      },
+      "r1_maas": {
+        "status": "unmerged",
+        "commit": "dac201b",
+        "calls": 72,
+        "cost_cny": 0.9814,
+        "headline": "阈值 48/48 对；概率题严格有效 12/24、正确 9/24；未过；网关不分离 think"
+      },
+      "v3_maas": {
+        "status": "complete_merged",
+        "calls": 72,
+        "cost_cny": 0.065768,
+        "headline": "严格概率题 0/24 有效；事后只取末尾数值 24/24 正确；未过"
+      }
+    }
   },
   "server": {
     "mode": "static",
@@ -326,9 +295,9 @@
   "download": {
     "url": "skill.zip",
     "filename": "skill.zip",
-    "bytes": 58781,
-    "sha256": "74764ed2eb48a536815f7fcd82d5b4ee0ff222b6c9ed44f5389704b4136a5e0c",
-    "version": "2.2.0",
+    "bytes": 73610,
+    "sha256": "efe6e5c729136993c08a392a151dce8822281389a3caacd9ebcd339160c685e7",
+    "version": "3.0.0",
     "available": true
   },
   "docs": [
@@ -382,5 +351,5 @@
     }
   ],
   "health": "ok",
-  "generated_at": "2026-12-15T12:19:06+08:00"
+  "generated_at": "2026-12-17T11:44:39+08:00"
 }

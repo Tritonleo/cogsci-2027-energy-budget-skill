@@ -35,13 +35,17 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
    references/writing.md、references/project-map.md、references/progress.md、
    references/experiment.md。若你还没有 skill，从 http://127.0.0.1:8899/skill.zip
    下载解压后读取。
-2) 读仓库 README.md、docs/STATUS.md、docs/protocol_v1.3.md；git fetch origin main --tags，
-   git status，git log --oneline -15。
+2) 读仓库 README.md、docs/STATUS.md、当前方案（正式线 docs/protocol_v1.4_candidate.md、
+   提案线 docs/protocol_v2_proposal.md）；git fetch origin main --tags，
+   git status，git log --oneline -15，git branch -r。
 3) 从最新 origin/main 建分支 agent/&lt;你的名字&gt;/&lt;主题&gt;-&lt;yyyymmdd&gt;，不要直接改 main。
+   未合并分支（forecast-v3、R1 网关）的内容不能算 main 成果，要用只读命令读取。
 4) 只改你所有权范围内的文件；results/ 原始响应只追加不覆盖；不要按结果方向改材料/
    选模型/挑样本；不要 force push；不要提交权重/日志/bundle/凭据。
-5) 遇到新费用、新模型/API、公开数据、改旧 results、方案冲突，先停下报告，
-   写清原因、一个首选方案、预计总成本、用户最少要做的操作。
+5) 遇到新费用、新模型/API、公开数据、改旧 results、方案冲突、启动只被提案过的新方向，
+   先停下报告，写清原因、一个首选方案、预计总成本、用户最少要做的操作。
+6) 正式材料有已知盲点：固定项成功率只有 100%/0%、波动项恒 50%，D 到天花板；不要用它
+   证明“模型在算概率”。判据方面旧的逐点 Wilson ≥0.85 在 n=20 不可达，已作废。
 
 我的任务：&lt;任务&gt;
 完成标准：按 SKILL.md §3.4；跑测试/复现命令；更新 docs/STATUS.md（若你是 lead）；
@@ -96,20 +100,26 @@ Tritonleo/cogsci-2027-energy-budget，只允许私有同步，原始数据不得
 ## 必须修
 - ...</code></pre>
 <h2>4. 每日巡检提示（给维护 skill 的 AI）</h2>
-<pre class="code"><code class="lang-text">读取 cogsci-skill/state.json 的 last_commit；在 cogsci-repo 执行
+<pre class="code"><code class="lang-text">读取 cogsci-skill/state.json 的各分支 head；在 cogsci-repo 执行
 git fetch --prune --tags origin &quot;+refs/heads/*:refs/remotes/origin/*&quot;，检查所有
-origin 分支（不假设 HEAD 是 main）。
+origin 分支（不假设 HEAD 是 main；本地 checkout 可能停在别人的分支或落后 main）。
 若有新提交：看 git log/diff，优先读 README、docs/STATUS.md、docs/protocol*.md、
-docs/retest*.md、docs/ability*.md、docs/final_check*.md、config/*、reports/*、src/*、
-experiments/*；用中文总结“做了什么/证据/对结论的影响/下一步”。未合并分支单列，
-不并入 main 的已完成；正在跑/刚跑完未提交的 formal run 单列，标注未复核。
-更新 references/progress.md（当前快照/阻塞/下一步/巡检记录）、references/changelog.md
-（顶部追加）、结构变化时 project-map.md 与 experiment.md、SKILL.md（version/updated）。
-运行 python scripts/build_skill.py；再运行 scripts/publish_site.ps1 重建 site/ 并推送
-公开仓库；确认 https://tritonleo.github.io/cogsci-2027-energy-budget-skill/ 返回新版本。
-检查 http://127.0.0.1:8899/health；若服务未起，运行 scripts/start_server.ps1。
+docs/caraco*.md、docs/pilot_v2*.md、docs/formal_v1.4_plan.md、config/*、reports/*、
+src/*、experiments/*；用中文总结“做了什么/证据/对结论的影响/下一步”。未合并分支
+（proposal/risk-forecast-v3、pilot/forecast-v3-01/02、dac201b）单列，不并入 main
+的已完成，标注费用、授权与是否独立复核。中文控制台会显示乱码；读 main 上的文件用
+`git show origin/main:&lt;path&gt;` 重定向到临时文件再读。
+更新 references/progress.md（快照/状态表/费用表/未合并分支/阻塞/下一步/巡检记录）、
+references/changelog.md（顶部追加）、结构变化时 project-map.md 与 experiment.md、
+SKILL.md（version/updated/进度摘要）、state.json（version/updated_at/repo/progress/
+费用与调用数）。运行 python scripts/build_skill.py；再运行 scripts/publish_site.ps1
+重建 site/ 并推送公开仓库；确认 https://tritonleo.github.io/cogsci-2027-energy-budget-skill/
+返回新版本、zip 哈希与 state.json 一致。
+检查 http://127.0.0.1:8899/health；若服务未起，运行 scripts/start_server.ps1
+（守护为 pythonw supervise_server.py，单实例、60 秒 health）。
 不要修改研究仓库、不 push 研究仓库、不覆盖 results/、不杀正在跑的采集；不按方向
-改材料/模型；新费用先报告并等授权；不把 API key/原始数据放进 skill 或网页。</code></pre>
+改材料/模型；新费用先报告并等授权；不把 API key/原始数据放进 skill 或网页；
+发现报告里写“轮换未确认”时，提醒用户撤销旧凭据。</code></pre>
 <h2>5. 不要粘贴给子 AI 的东西</h2>
 <ul><li>原始响应全文、模型权重路径、凭据、私人 token。</li><li>未冻结的临时结论（把它标成“探索性”再传）。</li><li>网页/对话里的二手摘要；让子 AI 读仓库原文。</li></ul>
     </div>
